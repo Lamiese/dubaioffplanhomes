@@ -442,7 +442,7 @@ button.btn{border:none;cursor:pointer;font-family:'Montserrat',sans-serif}
 <script>
 /* ===== Settings: fill these in once, nothing else needs editing ===== */
 var WHATSAPP_NUMBER = '';   /* business WhatsApp, digits only with country code, e.g. 9715XXXXXXXX. Button stays hidden while empty */
-var BROCHURE_URL = 'assets/palm-central-frond-d/brochure.pdf';      /* brochure PDF filename once uploaded to the repo, e.g. 'mira-coral-bay-brochure.pdf'. While empty no download is offered */
+function brochureFile(){ return (window.dopDocumentFile && window.dopDocumentFile(PROJECT, 'brochure')) || ''; }
 var FORM_URL = 'https://formspree.io/f/xnjrobnq';
 var PROJECT = 'Palm Central Private Residences Frond D';
 var WA_TEXT = 'Hello, I would like the Palm Central Frond D price list, floor plans and EOI details, please.';
@@ -514,9 +514,10 @@ document.querySelectorAll('form.lead-form').forEach(function(form){
         track('brochure_request',{form_name:kind});
         var wrap=modal.querySelector('.lead-formwrap'),th=modal.querySelector('.lead-thanks'),txt=modal.querySelector('.lead-thanks-text'),link=document.getElementById('brochureLink');
         wrap.hidden=true;th.hidden=false;
-        if(BROCHURE_URL){
+        var brochureNow=brochureFile();
+        if(brochureNow){
           txt.textContent='Thank you, '+first+'. Your brochure is ready.';
-          link.href=BROCHURE_URL;link.hidden=false;
+          link.href=brochureNow;link.hidden=false;
           link.onclick=function(){track('brochure_download',{method:'brochure_form'});};
           link.click();
         }else{

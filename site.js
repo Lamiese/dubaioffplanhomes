@@ -32,6 +32,10 @@
     return /^\+\d{8,15}$/.test(compact);
   }
 
+  function validEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || "").trim());
+  }
+
   function leadScope(node) {
     if (!node || !node.closest) return null;
     return node.closest("form, .form-card, .download-card, .register-form, .enquiry-card, .lead-modal, .dop-modal, .form-section, .sidebar, .qe-card");
@@ -43,6 +47,7 @@
     if (!tel) return { ok: true, absent: true };
     var raw = (tel.value || "").trim();
     if (raw.charAt(0) === "+") {
+      if (validPhone(raw)) tel.dataset.dopFull = raw;
       return validPhone(raw) ? { ok: true, value: raw, el: tel } : { ok: false, el: tel };
     }
     var codeSel = scope.querySelector("select.dop-code, select[name='code']");
@@ -51,7 +56,39 @@
     if (digits.length < 6 || digits.length > 14) return { ok: false, el: tel };
     var pretty = codeSel.value + " " + digits;
     if (codeSel.classList.contains("dop-code")) tel.value = pretty;
+    if (validPhone(pretty)) tel.dataset.dopFull = pretty;
     return validPhone(pretty) ? { ok: true, value: pretty, el: tel } : { ok: false, el: tel };
+  }
+
+  function rememberedPhone(phone) {
+    if (validPhone(phone)) return String(phone).trim();
+    var submitted = String(phone || "").replace(/\D/g, "");
+    var tels = document.querySelectorAll('input[type="tel"]');
+    for (var i = 0; i < tels.length; i++) {
+      var full = tels[i].dataset.dopFull;
+      if (!full || !validPhone(full)) continue;
+      var national = (tels[i].value || "").replace(/\D/g, "");
+      var fullDigits = full.replace(/\D/g, "");
+      if (!submitted || submitted === national || submitted === fullDigits) return full;
+    }
+    return phone || "";
+  }
+
+  function gateFieldsOk(scope) {
+    if (!scope || !scope.querySelector) return { ok: true };
+    var nameEl = scope.querySelector('input[name="name"], input[name="firstName"], input[name="first"], #firstName, #dopFirst');
+    if (nameEl && !nameEl.value.trim()) {
+      return { ok: false, el: nameEl, message: "Please enter your name." };
+    }
+    var emailEl = scope.querySelector('input[type="email"], input[name="email"]');
+    if (!emailEl || !validEmail(emailEl.value)) {
+      return { ok: false, el: emailEl, message: "Please enter a valid email address. Email is required." };
+    }
+    var phone = composePhone(scope);
+    if (phone.absent || !phone.ok) {
+      return { ok: false, el: phone.el, message: "Please enter a mobile number with a country code, for example +971501234567." };
+    }
+    return { ok: true };
   }
 
   window.dopFormError = function (anchor, message) {
@@ -101,7 +138,7 @@
 
   window.dopDocumentFile = function (title, kind) {
     var docs = cfg.documents || {};
-    var key = (kind === "floorplan" || kind === "floorPlans") ? "floorPlans" : "brochure";
+    var key = kind === "floorplan" || kind === "floorPlans" ? "floorPlans" : (kind === "presentation" ? "presentation" : "brochure");
     var mapped = cfg.titlePages && title ? cfg.titlePages[title] : "";
     if (mapped && docs[mapped] && docs[mapped][key]) return docs[mapped][key];
     var file = pageFile();
@@ -147,6 +184,10 @@
           return { error: "Please complete the security check." };
         }
         if (token && !data["cf-turnstile-response"]) data["cf-turnstile-response"] = token;
+        data.phone = rememberedPhone(data.phone);
+        if (!data._gotcha && !validEmail(data.email)) {
+          return { error: "Please enter a valid email address. Email is required." };
+        }
         if (!data._gotcha && !validPhone(data.phone)) {
           return { error: "Please enter a mobile number with a country code, for example +971501234567." };
         }
@@ -168,6 +209,11 @@
         return { error: "Please complete the security check." };
       }
       if (token2 && !opts.body.get("cf-turnstile-response")) opts.body.set("cf-turnstile-response", token2);
+      var phone2 = rememberedPhone(opts.body.get("phone"));
+      if (phone2) opts.body.set("phone", phone2);
+      if (!opts.body.get("_gotcha") && !validEmail(opts.body.get("email"))) {
+        return { error: "Please enter a valid email address. Email is required." };
+      }
       if (!opts.body.get("_gotcha") && !validPhone(opts.body.get("phone"))) {
         return { error: "Please enter a mobile number with a country code, for example +971501234567." };
       }
@@ -215,11 +261,11 @@
     var btn = e.target && e.target.closest ? e.target.closest("button, input") : null;
     if (!isLeadTrigger(btn)) return;
     var scope = leadScope(btn);
-    if (!scope || !scope.querySelector('input[type="tel"]')) return;
+    if (!scope || !scope.querySelector('input[type="tel"], input[type="email"]')) return;
     clearError(scope);
-    var phone = composePhone(scope);
-    if (!phone.ok) {
-      blockLead(e, scope, "Please enter a mobile number with a country code, for example +971501234567.", phone.el || btn);
+    var fields = gateFieldsOk(scope);
+    if (!fields.ok) {
+      blockLead(e, scope, fields.message, fields.el || btn);
       return;
     }
     if (cfg.turnstileSiteKey && !turnstileToken(scope)) {
@@ -233,12 +279,10 @@
     if ((form.getAttribute("action") || "").indexOf("formspree.io") === -1 && !form.querySelector('input[type="tel"]')) return;
     if (!form.querySelector('input[type="tel"]') && (form.getAttribute("action") || "").indexOf("formspree.io") === -1) return;
     clearError(form);
-    if (form.querySelector('input[type="tel"]')) {
-      var phone = composePhone(form);
-      if (!phone.ok) {
-        blockLead(e, form, "Please enter a mobile number with a country code, for example +971501234567.", phone.el);
-        return;
-      }
+    var fields = gateFieldsOk(form);
+    if (!fields.ok) {
+      blockLead(e, form, fields.message, fields.el || form.querySelector("button"));
+      return;
     }
     if (cfg.turnstileSiteKey && !turnstileToken(form)) {
       blockLead(e, form, "Please complete the security check.", form.querySelector("button"));
@@ -304,6 +348,34 @@
     var style = document.createElement("style");
     style.textContent = css;
     document.head.appendChild(style);
+  }
+
+  function ensureContactFields(root) {
+    var forms = root.querySelectorAll("form");
+    for (var i = 0; i < forms.length; i++) {
+      var form = forms[i];
+      var action = form.getAttribute("action") || "";
+      if (action.indexOf("formspree.io") === -1 && !form.classList.contains("lead-form") && form.id !== "dopGateForm") continue;
+      var anchor = form.querySelector("button, .form-submit, .qe-submit");
+      if (!form.querySelector('input[type="email"], input[name="email"]')) {
+        var email = document.createElement("input");
+        email.type = "email";
+        email.name = "email";
+        email.required = true;
+        email.placeholder = "Email address";
+        email.setAttribute("aria-label", "Email address");
+        if (anchor) form.insertBefore(email, anchor); else form.appendChild(email);
+      }
+      if (!form.querySelector('input[type="tel"]')) {
+        var tel = document.createElement("input");
+        tel.type = "tel";
+        tel.name = "phone";
+        tel.required = true;
+        tel.placeholder = "Mobile number";
+        tel.setAttribute("aria-label", "Mobile number");
+        if (anchor) form.insertBefore(tel, anchor); else form.appendChild(tel);
+      }
+    }
   }
 
   function upgradePhones(root) {
@@ -550,7 +622,8 @@
     if (document.querySelector(".dop-actions")) return;
     var bar = document.createElement("div");
     bar.className = "dop-actions";
-    bar.innerHTML = '<button type="button" data-kind="brochure">Download brochure</button><button type="button" class="dop-alt" data-kind="floorPlans">Download floor plans</button>';
+    var presentationReady = window.dopDocumentFile(projectName(), "presentation");
+    bar.innerHTML = '<button type="button" data-kind="brochure">Download brochure</button><button type="button" class="dop-alt" data-kind="floorPlans">Download floor plans</button>' + (presentationReady ? '<button type="button" class="dop-alt" data-kind="presentation">Download full presentation</button>' : '');
     var anchor = document.querySelector(".stats-bar") || document.querySelector(".hero") || document.querySelector(".article-hero");
     if (anchor && anchor.parentNode) anchor.insertAdjacentElement("afterend", bar);
     else {
@@ -588,7 +661,7 @@
 
     function open(kind) {
       gateKind = kind;
-      var label = kind === "floorPlans" ? "floor plans" : "brochure";
+      var label = kind === "floorPlans" ? "floor plans" : (kind === "presentation" ? "presentation" : "brochure");
       overlay.querySelector("#dopGateTitle").textContent = "Download " + label;
       overlay.querySelector(".dop-formwrap").style.display = "block";
       overlay.querySelector(".dop-thanks").style.display = "none";
@@ -626,7 +699,7 @@
       var btn = form.querySelector(".dop-submit");
       btn.disabled = true;
       btn.textContent = "Sending...";
-      var kindLabel = gateKind === "floorPlans" ? "Floor plans" : "Brochure";
+      var kindLabel = gateKind === "floorPlans" ? "Floor plans" : (gateKind === "presentation" ? "Presentation" : "Brochure");
       var project = projectName();
       fetch(FORM_URL, {
         method: "POST",
@@ -680,6 +753,7 @@
       addHoneypot(boxes[i]);
       addTurnstileSlot(boxes[i]);
     }
+    ensureContactFields(document);
     upgradePhones(document);
     fixNav();
     complianceBlock();
