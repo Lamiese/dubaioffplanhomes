@@ -148,6 +148,10 @@ function toggleMenu() {
   gtag('js', new Date());
   gtag('config', 'G-268VXGKQQ3');
 </script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/site-config.js"></script>
+<script src="/site.js"></script>
 </head>
 <body>
 
@@ -409,11 +413,22 @@ async function submitForm(){
   var btn=document.querySelector('.form-submit');
   btn.textContent='Sending...';btn.disabled=true;
   if(!document.getElementById('website').value){
-    try{
-      await fetch('https://formspree.io/f/xnjrobnq',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    var __dopOk = false;
+try {
+      var __dopRes = await fetch('https://formspree.io/f/xnjrobnq',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({name:fn,email:em,phone:ph,budget:document.getElementById('budget').value,area:'JVC guide',_subject:'Enquiry: JVC off-plan guide'})});
-    }catch(e){}
+    
+__dopOk = !!(__dopRes && __dopRes.ok);
+} catch(e) { __dopOk = false; }
   }
+if (!__dopOk) {
+  var __b = (typeof btn !== 'undefined' && btn) || document.querySelector('.form-submit, button[type="submit"]');
+  if (__b) { __b.disabled = false; __b.textContent = __b.getAttribute('data-dop-label') || 'Send Enquiry'; }
+  if (window.dopFormError) window.dopFormError(__b, 'Sorry, that did not send. Please check your connection and try again.');
+  else alert('Sorry, that did not send. Please check your connection and try again.');
+  return;
+}
+
   document.getElementById('contactForm').style.display='none';
   document.getElementById('successMsg').style.display='block';
 }

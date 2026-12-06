@@ -234,6 +234,10 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 6
   gtag('js', new Date());
   gtag('config', 'G-268VXGKQQ3');
 </script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/site-config.js"></script>
+<script src="/site.js"></script>
 </head>
 <body>
 
@@ -246,7 +250,8 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 6
     <li><a href="payment-plan-calculator.html" style="color:var(--gold)">Calculator</a></li>
     <li><a href="blog.html">Blog</a></li>
     <li><a href="#faq">FAQ</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
   </ul>
   <a href="#contact" class="nav-cta">Free Consultation</a>
   <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
@@ -261,7 +266,9 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 6
   <a href="payment-plan-calculator.html" onclick="toggleMenu()" style="color:var(--gold)">Payment Calculator</a>
   <a href="blog.html" onclick="toggleMenu()">Blog</a>
   <a href="#faq" onclick="toggleMenu()">FAQ</a>
-  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="about.html" onclick="toggleMenu()">About</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact</a>
+  <a href="privacy.html" onclick="toggleMenu()">Privacy</a>
   <a href="#contact" onclick="toggleMenu()" style="color:var(--gold);border:1px solid var(--gold);padding:12px 32px;margin-top:10px">Free Consultation</a>
 </div>
 
@@ -285,7 +292,7 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 6
 </section>
 
 <div class="stats-bar">
-  <div class="stat"><span class="stat-num">300+</span><span class="stat-label">Active Projects</span></div>
+  <div class="stat"><span class="stat-num" id="featuredCount">29</span><span class="stat-label">Featured Projects</span></div>
   <div class="stat"><span class="stat-num">AED 700K</span><span class="stat-label">Starting From</span></div>
   <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Free Service</span></div>
   <div class="stat"><span class="stat-num">10%</span><span class="stat-label">Typical Deposit</span></div>
@@ -959,7 +966,7 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 6
         <div style="font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)">Read article →</div>
       </div>
     </a>
-    <a href="best-areas-buy-off-plan-dubai.html" style="background:var(--dark);text-decoration:none;color:var(--white);display:block">
+    <a href="best-areas-invest-dubai-property-2026.html" style="background:var(--dark);text-decoration:none;color:var(--white);display:block">
       <div style="height:180px;overflow:hidden"><img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?w=600&q=70" alt="Best areas Dubai off plan" style="width:100%;height:100%;object-fit:cover;filter:brightness(.7)"></div>
       <div style="padding:20px">
         <div style="font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Investment Guide</div>
@@ -996,7 +1003,6 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 6
     <div class="section-label">Get In Touch</div>
     <div class="section-title" style="margin-bottom:20px">Speak to a Specialist Today</div>
     <div class="contact-text">Ready to invest in Dubai's most exciting off-plan projects? Our team is here to guide you through every step, from shortlisting the right property to completing your purchase.</div>
-    <div class="contact-detail"><div class="contact-icon">💬</div><div><div style="font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px">Live Chat</div>Available via the chat button below right</div></div>
     <div class="contact-detail"><div class="contact-icon">📋</div><div><div style="font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px">Enquiry Form</div>Complete the form and we'll be in touch within hours</div></div>
     <div class="contact-detail"><div class="contact-icon">📍</div><div><div style="font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px">Location</div>Dubai, UAE</div></div>
   </div>
@@ -1008,7 +1014,7 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 6
         <div class="form-group"><label>First Name</label><input type="text" id="firstName" placeholder="Sarah"></div>
         <div class="form-group"><label>Last Name</label><input type="text" id="lastName" placeholder="Johnson"></div>
       </div>
-      <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" id="phone" placeholder="+971 50 000 0000"></div>
+      <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" id="phone" placeholder="5X XXX XXXX"></div>
       <div class="form-group"><label>Email Address</label><input type="email" id="email" placeholder="sarah@email.com"></div>
       <div class="form-group"><label>I'm Interested In</label>
         <select id="interest"><option value="">Select an option</option><option>Apartments</option><option>Townhouses</option><option>Villas</option><option>Penthouses</option><option>Investment Portfolio Advice</option><option>Not sure, advise me</option></select>
@@ -1036,19 +1042,10 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 6
     </div>
     <div class="footer-col"><h4>Properties</h4><ul><li><a href="#properties">New Projects</a></li><li><a href="#contact">Apartments</a></li><li><a href="#contact">Townhouses</a></li><li><a href="#contact">Villas</a></li><li><a href="#contact">Penthouses</a></li></ul></div>
     <div class="footer-col"><h4>Areas</h4><ul><li><a href="#areas">Downtown Dubai</a></li><li><a href="#areas">Dubai Marina</a></li><li><a href="#areas">Palm Jumeirah</a></li><li><a href="#areas">Dubai Hills</a></li><li><a href="#areas">JVC</a></li></ul></div>
-    <div class="footer-col"><h4>Contact</h4><ul><li><a href="#contact">Send an Enquiry</a></li><li><a href="#contact">Request Callback</a></li><li><a href="#about">About Us</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="#contact">Send an Enquiry</a></li><li><a href="#contact">Request Callback</a></li><li><a href="about.html">About</a></li><li><a href="#faq">FAQ</a></li></ul></div>
   </div>
-  <div class="footer-bottom"><span>© 2026 Dubai Off Plan Homes. All rights reserved.</span><span><a href="#">Privacy Policy</a> · <a href="#">Terms</a></span></div>
+  <div class="footer-bottom"><span>© 2026 Dubai Off Plan Homes. All rights reserved.</span><span><a href="privacy.html">Privacy Policy</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a></span></div>
 </footer>
-
-<button class="chat-btn" onclick="toggleChat()" title="Chat with us">💬</button>
-<div class="chat-bubble" id="chatBubble">
-  <div class="chat-header"><div class="chat-header-info"><h4>Dubai Off Plan Homes</h4><p>Ask us anything about off-plan properties</p></div><button class="chat-close" onclick="toggleChat()">✕</button></div>
-  <div class="chat-online"><div class="online-dot"></div>Our team is online, typically replies in minutes</div>
-  <div class="chat-messages"><div class="chat-msg">👋 Welcome to Dubai Off Plan Homes. Ask us anything about off-plan projects, areas, payment plans or investment opportunities in Dubai.</div></div>
-  <div class="chat-input-area"><input type="text" placeholder="Type your message..." id="chatInput" onkeydown="chatKeydown(event)"><button class="chat-send" onclick="sendChat()">→</button></div>
-  <a href="#contact" class="fill-form-link" onclick="toggleChat()">📋 Fill in the contact form</a>
-</div>
 
 <div class="project-modal" id="projectModal">
   <div class="project-modal-inner">
@@ -1078,17 +1075,15 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 6
         <div>
           <div class="download-card">
             <div class="download-title">Download Project Documents</div>
-            <div class="download-sub">Enter your details to receive the brochure and floor plans instantly</div>
+            <div class="download-sub">Enter your details. If we hold the file, it downloads straight away. Otherwise we email it to you.</div>
             <div class="form-group"><label>Full Name</label><input type="text" id="dlName" placeholder="Sarah Johnson"></div>
             <div class="form-group"><label>Email Address</label><input type="email" id="dlEmail" placeholder="sarah@email.com"></div>
-            <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" id="dlPhone" placeholder="+971 50 000 0000"></div>
+            <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" id="dlPhone" placeholder="5X XXX XXXX"></div>
             <div class="download-btns">
               <button class="dl-btn" onclick="submitDownload('brochure')">📄 Download Brochure</button>
               <button class="dl-btn outline" onclick="submitDownload('floorplan')">📐 Floor Plans</button>
             </div>
-            <div class="download-success" id="downloadSuccess">
-              <p>✅ Thank you! Our team will send the documents directly to your email shortly.</p>
-            </div>
+            <div class="download-success" id="downloadSuccess"></div>
           </div>
         </div>
       </div>
@@ -1113,8 +1108,8 @@ const projects = [
     desc: "Golf Vale is an exclusive collection of 262 residences, 1, 2 & 3-bedroom apartments and 3-bedroom townhouses, set within Emaar South's master-planned community. Designed around an 18-hole championship golf course, the development blends contemporary architecture with lush green landscapes. Floor-to-ceiling windows, open-plan layouts and private balconies frame sweeping golf course views. Located 5 minutes from Al Maktoum International Airport.",
     amenities: ["18-hole championship golf course views","Infinity pool and wellness facilities","Yoga spaces and padel courts","Nearby Emaar South Town Centre retail","K-12 schools, nurseries and clinics within community","Close to Emirates Road and Al Maktoum Airport"],
     payment: {during: 80, on_handover: 20, label: "80% During Construction / 20% on Handover"},
-    brochure: "https://www.emaar.com/en/what-we-offer/find-property/off-plan/",
-    floorplan: "https://www.emaar.com/en/what-we-offer/find-property/off-plan/"
+    brochure: "",
+    floorplan: ""
   },
   {
     title: "Tilal Binghatti",
@@ -1130,8 +1125,8 @@ const projects = [
     desc: "Tilal Binghatti is Binghatti's inaugural villa and townhouse community, a landmark shift from their iconic high-rise towers into low-density, family-focused living. Spanning 17 million sq ft with 40% open green spaces, the gated master-planned community offers 3, 4 and 5-bedroom villas with private gardens, smart-home technology, a lagoon, beach areas, a shopping mall, and resort-style amenities. Positioned at the intersection of Emirates Road (E611) and Dubai-Al Ain Road (E66). Every unit from AED 3M qualifies for the UAE 10-Year Golden Visa.",
     amenities: ["Beach lagoons, water plazas and splash pads","Botanical gardens and shaded walking trails","Hammock courts, reflexology paths, Zen sanctuaries","Putt-putt golf, football ground, calisthenics gym","Children's pool, lap pool, leisure pool and jacuzzi","Gated, low-density master-planned community","10-Year UAE Golden Visa eligible from AED 3M"],
     payment: {during: 70, on_handover: 30, label: "70% During Construction / 30% on Handover"},
-    brochure: "https://www.binghatti.com/",
-    floorplan: "https://www.binghatti.com/"
+    brochure: "",
+    floorplan: ""
   },
   {
     title: "Fior by Emaar Properties",
@@ -1147,8 +1142,8 @@ const projects = [
     desc: "Fior is a boutique waterfront development of 181 residences within Emaar's prestigious Rashid Yachts & Marina district at historic Mina Rashid. Offering 1, 2 and 3-bedroom apartments from 760 to 1,592 sq ft, each home is positioned to capture sweeping marina and yacht harbour views. The Mediterranean-inspired master community features a 430-berth superyacht marina, Dubai's longest 500m canal pool, a 12,600 sqm private beach, and a vibrant waterfront promenade. Located 15 minutes from Downtown Dubai and DXB Airport.",
     amenities: ["430-berth superyacht marina and yacht club access","12,600 sqm private beach","Dubai's longest 500m canal pool","Waterfront promenade with retail and dining","Floor-to-ceiling windows with marina and Gulf views","15 minutes from Downtown Dubai and DXB Airport","Freehold ownership available to all nationalities"],
     payment: {during: 80, on_handover: 20, label: "80% During Construction / 20% on Handover (10% on booking)"},
-    brochure: "https://www.emaar.com/en/what-we-offer/find-property/off-plan/",
-    floorplan: "https://www.emaar.com/en/what-we-offer/find-property/off-plan/"
+    brochure: "",
+    floorplan: ""
   },
   {
     title: "Amali Residences",
@@ -1164,8 +1159,8 @@ const projects = [
     desc: "Amali Residences is one of Dubai's most exceptional ultra-luxury towers, rising 54 storeys directly above the Dubai Water Canal in Al Wasl. Architecture is by Killa Design (creators of the Museum of the Future) with interiors by HBA Residential. Only 211 homes across 2-bedroom residences to sky penthouses, private podium villas and triplex layouts. Every single residence includes a private swimming pool. Defining features include a 5.5-metre floor-to-floor height, offering proportions more akin to a private villa than an apartment tower. Panoramic views of the canal, Safa Park, Arabian Gulf and the Downtown Dubai skyline.",
     amenities: ["Private pool in every single residence","5.5-metre floor-to-floor heights throughout","Architecture by Killa Design (Museum of the Future)","Interiors by HBA Residential (world-leading hospitality designers)","Infinity pools, spa, sauna, yoga and meditation studios","Private cinema, co-working spaces and concierge","Podium villas, sky penthouses and triplex layouts available","Direct canal frontage with park and skyline views"],
     payment: {during: 60, on_handover: 40, label: "60% During Construction / 40% on Handover"},
-    brochure: "https://amaliresidences.com/",
-    floorplan: "https://amaliresidences.com/"
+    brochure: "",
+    floorplan: ""
   },
   {
     title: "Manchester City Yas Residences by Ohana",
@@ -1181,8 +1176,8 @@ const projects = [
     desc: "Manchester City Yas Residences is a landmark football-branded waterfront community on Yas Canal, Abu Dhabi, developed by Ohana Development in partnership with Manchester City Football Club. A fully integrated lifestyle community offering 1 to 5-bedroom apartments, townhouses, twin villas, maisonettes and penthouses along the waterfront. Residents enjoy the Brand Academy clubhouse, football training facilities, youth academies, rooftop pitches, cryo suites, hydrotherapy, and wellness trails, all within Yas Island, home to Ferrari World, Yas Waterworld, Yas Marina Circuit and Etihad Arena. Qualifies for UAE Golden Visa from AED 2M.",
     amenities: ["Manchester City Football Academy and rooftop pitches","Brand Academy clubhouse and performance centre","Cryo suites, hydrotherapy and wellness retreats","Waterfront position on Yas Canal","Minutes from Ferrari World, Yas Marina and Etihad Arena","UAE Golden Visa eligible from AED 2,000,000","Mix of apartments, townhouses, twin villas and penthouses","5% down payment to secure"],
     payment: {during: 50, on_handover: 50, label: "50% During Construction / 50% on Handover (5% booking)"},
-    brochure: "https://mancity-yasresidences.com/",
-    floorplan: "https://mancity-yasresidences.com/"
+    brochure: "",
+    floorplan: ""
   },
   {
     title: "Arthouse Hills by Adaan Developments",
@@ -1198,8 +1193,8 @@ const projects = [
     desc: "Arthouse Hills is a design-led 19-storey residential development in Arjan, Dubai, inspired by the creative heritage of the iconic Arthouse Hotel New York. The AED 550 million project by Adaan Developments offers 328 studios, 1-bedroom and 2-bedroom apartments with open layouts, functional kitchens and private balconies. The development is wellness-focused with a standout rooftop featuring an infinity pool, Japanese rooftop garden, yoga deck, meditation spaces and separate gyms. Arjan offers price points below Dubai's citywide average with strong 9-11% annual appreciation and proximity to Miracle Garden, JVC, Motor City and Dubai Hills.",
     amenities: ["Rooftop infinity pool with elevated city views","Japanese rooftop garden, yoga deck and Zen meditation space","Separate men's and women's gyms plus plunge pools","Open-plan layouts with private balconies throughout","Pedestrian-friendly paths and landscaped green areas","Minutes from Miracle Garden, JVC and Dubai Hills","Direct access to Sheikh Mohammed Bin Zayed Road","Price points below Dubai citywide average"],
     payment: {during: 60, on_handover: 40, label: "60% During Construction / 40% on Handover"},
-    brochure: "https://adaandevelopments.com/",
-    floorplan: "https://adaandevelopments.com/"
+    brochure: "",
+    floorplan: ""
   },
   {
     title: "Palm Central Private Residences by Nakheel",
@@ -1215,8 +1210,8 @@ const projects = [
     desc: "Palm Central Private Residences is a collection of 220 contemporary, resort-style homes set across three elegant buildings at the heart of Palm Jebel Ali, Nakheel's iconic island development off the coast of Dubai. Offering 1 to 4-bedroom apartments and beach-facing townhouses, each residence is defined by open-plan layouts, floor-to-ceiling glazing and sweeping sea views. The stepped architecture maximises privacy and connection to the outdoors, while ground-floor townhouses open directly onto the landscaped deck and private beach. Located 23 minutes from Bluewaters Island and 28 minutes from Palm Jumeirah, Palm Central delivers resort living at one of Dubai's most prestigious new island addresses.",
     amenities: ["Direct private beach access for all residents","Infinity pool overlooking the Arabian Gulf","State-of-the-art gym with private fitness studio","Padel court, beach volleyball and outdoor fitness zone","Children's indoor and outdoor play areas","Clubhouse, games room and lobby lounge","Landscaped gardens flowing directly to the beach","All units from AED 2.7M qualify for UAE Golden Visa"],
     payment: {during: 70, on_handover: 30, label: "20% On Booking / 50% During Construction / 30% On Handover (Sept 2030)"},
-    brochure: "https://www.nakheel.com/",
-    floorplan: "https://www.nakheel.com/"
+    brochure: "",
+    floorplan: ""
   },
   {
     title: "Arancia Yards by Beyond",
@@ -1232,8 +1227,8 @@ const projects = [
     desc: "Arancia Yards is an exceptional collection of 1, 2 and 3-bedroom residences within City of Arabia, Dubai's newest lifestyle destination. Developed by Beyond, a forward-thinking luxury developer known for contemporary architecture and refined craftsmanship, Arancia Yards offers light-filled interiors with open-plan layouts, soft neutral palettes and expansive windows. The development sits at the heart of City of Arabia, offering seamless connectivity to Global Village (10 minutes), Downtown Dubai (20 minutes) and Dubai International Airport (25 minutes). With landscaped courtyards, resort-style amenities and a flexible 40/60 payment plan, Arancia Yards combines accessibility with genuine lifestyle quality.",
     amenities: ["Landscaped courtyard gardens with water features","Contemporary open-plan layouts with natural light","Resort-style pool and wellness facilities","10 minutes to Global Village","20 minutes to Downtown Dubai and Burj Khalifa","25 minutes to Dubai International Airport","Adjacent to Dubai Hills Mall and Arabian Ranches","Flexible 40/60 payment plan, 40% during construction"],
     payment: {during: 40, on_handover: 60, label: "40% During Construction / 60% on Handover"},
-    brochure: "https://www.beyond.ae/",
-    floorplan: "https://www.beyond.ae/"
+    brochure: "",
+    floorplan: ""
   },
   {
     title: "Binghatti Wraith by Binghatti",
@@ -1249,8 +1244,8 @@ const projects = [
     desc: "Binghatti Wraith is a bold new expression of luxury in Al Jaddaf, one of Dubai's fastest-growing districts positioned minutes from the Burj Khalifa, Dubai Mall and Downtown Dubai. Inspired by the spirit of automotive excellence and crafted with Binghatti's signature architectural language, this landmark development redefines contemporary sophistication. Every residence is thoughtfully designed with premium finishes, panoramic city views and resort-style amenities. Offering studios from AED 799,999 through to 3-bedroom Royal Suites at AED 3.5 million, Binghatti Wraith presents a compelling opportunity across multiple price points in one of Dubai's most strategically positioned new addresses.",
     amenities: ["Minutes from Burj Khalifa and Dubai Mall","Binghatti signature architectural design","Studios, 1, 2 and 3-bedroom Royal Suite configurations","Resort-style amenities and vibrant community","Panoramic views of Dubai's iconic skyline","Strong rental demand from Al Jaddaf's growing population","Strategic location near Dubai Creek and DIFC","Proven Binghatti developer track record"],
     payment: {during: 70, on_handover: 30, label: "70% During Construction / 30% on Handover"},
-    brochure: "https://www.binghatti.com/",
-    floorplan: "https://www.binghatti.com/"
+    brochure: "",
+    floorplan: ""
   },
   {
     title: "The Orchids at Yas Acres by Aldar",
@@ -1266,8 +1261,8 @@ const projects = [
     desc: "The Orchids is the final and most anticipated release within Aldar's prestigious Yas Acres community on Yas Island, Abu Dhabi. This collection of townhouses and villas is designed around expansive green landscapes and championship golf course views, blending timeless architecture with spacious, family focused living. Surrounded by lush green spaces, scenic walking trails and world class leisure amenities, The Orchids offers privacy, connectivity and everyday comfort, bringing together the tranquility of nature and the vibrancy of Yas Island for the very last time. Located at the heart of Yas Island with seamless access to Yas Mall, Ferrari World Abu Dhabi, SeaWorld Abu Dhabi, Warner Bros World and Yas Marina Circuit, plus excellent connectivity to Abu Dhabi International Airport. This is an Abu Dhabi opportunity featured alongside our Dubai listings for buyers exploring options across the UAE. Full pricing, unit mix and handover details to follow at launch.",
     amenities: ["Final release within the established Yas Acres community","Championship golf course and waterfront views","Scenic walking trails and lush landscaped green spaces","Resort style pool with dedicated kids' play areas","Treehouse style children's play structures","Minutes from Yas Mall, Ferrari World and Warner Bros World","Close to Yas Marina Circuit and Abu Dhabi International Airport","Developed by Aldar, one of the UAE's leading developers"],
     payment: {during: 20, on_handover: 80, label: "Payment plan to be confirmed at launch (Aldar typically 20% during construction / 80% on handover)"},
-    brochure: "https://www.aldar.com/en/yas-acres-the-magnolias",
-    floorplan: "https://www.aldar.com/en/yas-acres-the-magnolias"
+    brochure: "",
+    floorplan: ""
   },
   {
     title: "Everly Place by Ellington Properties",
@@ -1283,8 +1278,8 @@ const projects = [
     desc: "Everly Place is a new launch by Ellington Properties set beside the crystal lagoon of Meydan Horizon in Mohammed Bin Rashid City, one of Dubai's most well connected and fast growing residential destinations. The development comprises 209 residences across 13 floors, offering a curated mix of 1 bedroom, 1 bedroom plus study, 2 bedroom, 2 bedroom plus study and 3 bedroom plus study apartments. Open layouts, floor to ceiling windows and outdoor living spaces draw in views of the lagoon and landscaped grounds. Large windows bring natural light into calming, neutral interiors, while full length built in wardrobes with integrated lighting and soft close doors combine refined design with considered storage. Bathrooms feature high grade porcelain tiling, premium stone countertops with integrated sinks, walk in showers and bespoke medicine cabinets. The kitchen's open plan design dissolves into the living space, centred by a sculptural countertop that serves as both a functional anchor and a focal point for shared moments. Everly Place follows Dubai Green Building Regulations and wellness initiatives, incorporating low flow sanitaryware, LED lighting, sustainable low VOC paints and shaded landscaping. Positioned close to Al Khail Road, the project offers smooth access to key business districts, lifestyle attractions, retail hubs and leisure destinations across Dubai. Full pricing and handover details to follow.",
     amenities: ["Resort style 23 metre infinity edge leisure pool overlooking the crystal lagoon","Dedicated kids' pool, ball pit and colourful indoor play area with climbing wall","Hotel style Club Lounge with co-working zone and coffee bar","First of its kind bowling alley and billiards area","Fully equipped fitness studio with state of the art equipment","Sauna, steam room and serene spa changing facilities","Outdoor cinema, table tennis and beachside lounge area","Landscaped gardens and shaded walking paths beside the lagoon","Close to Al Khail Road with easy access to Downtown Dubai and key business districts"],
     payment: {during: 50, on_handover: 30, label: "20% Deposit / 50% During Construction / 30% on Handover (typical Ellington structure, to be confirmed at launch)"},
-    brochure: "https://ellingtonproperties.ae/",
-    floorplan: "https://ellingtonproperties.ae/"
+    brochure: "",
+    floorplan: ""
   },
   {
     title: "Ellington Cove by Ellington Properties",
@@ -1300,8 +1295,8 @@ const projects = [
     desc: "Ellington Cove is a new waterfront launch by Ellington Properties on Island A of Dubai Islands. The collection offers 1 to 3 bedroom apartments from 816 sq ft and 4 bedroom penthouses of 5,886 sq ft, with private beach access, landscaped gardens and a full suite of resort style amenities. Positioned within the Dubai 2040 Urban Master Plan vision for Dubai Islands, the development is a 7 minute drive to Al Maktoum International Airport, 10 minutes to Expo City Dubai, 20 minutes to Dubai Marina and 30 minutes to Downtown Dubai. Completion is scheduled for Q2 2028 on a 70/30 payment plan.",
     amenities: ["Private beach access","Landscaped gardens throughout the development","Multiple swimming pools","State of the art fitness centre","Indoor and outdoor children's play areas","Dedicated water activity zone","Marina boardwalk access","Boutique retail outlets"],
     payment: {during: 50, on_handover: 30, label: "20% Deposit / 50% During Construction / 30% on Handover"},
-    brochure: "https://ellingtonproperties.ae/",
-    floorplan: "https://ellingtonproperties.ae/"
+    brochure: "",
+    floorplan: ""
   },
   {
     title: "Hado by Beyond",
@@ -1317,8 +1312,8 @@ const projects = [
     desc: "Hado by Beyond is a wellbeing focused, Japanese inspired residential development within the Siora community on Dubai Islands. Comprising three towers rising 21 residential levels above a ground floor and basement, the project is positioned along North Beach on Island B, with layouts designed around natural light, balance and unobstructed coastal views. The name Hado draws on Japanese concepts of energy, frequency and intention, principles that run through the architecture, interior design and amenity offering.",
     amenities: ["Elevated swimming pool with coastal views","Kids pool area","Yoga and wellness spa","Indoor and outdoor gym","Outdoor cinema","Multipurpose room","BBQ and picnic area","Co-working space"],
     payment: {during: 50, on_handover: 30, label: "Payment plan to be confirmed, typical Beyond structure around 50% During Construction / 30% on Handover with 20% deposit"},
-    brochure: "https://www.beyond.ae/",
-    floorplan: "https://www.beyond.ae/"
+    brochure: "",
+    floorplan: ""
   },
   {
     title: "Serra at Ghaf Woods by Majid Al Futtaim",
@@ -1334,8 +1329,8 @@ const projects = [
     desc: "Serra at Ghaf Woods is situated next to Global Village, one of Dubai's most popular entertainment and cultural destinations, flanked by Sheikh Mohammed Bin Zayed Road and Sheikh Bin Hamdan Al Nahyan Street. The location offers strong connectivity across Dubai while maintaining the tranquil, nature led environment that defines the Ghaf Woods community.",
     amenities: ["Swimming pool set within the forest landscape","Indoor and outdoor gym","BBQ facilities and outdoor dining areas","Co-working space","Community parks and forest walking trails","Town centre with retail and dining options","Forest clubhouse and residents lounge","Children's play areas within the forest"],
     payment: {during: 50, on_handover: 30, label: "Payment plan to be confirmed, typical Majid Al Futtaim structure around 50% During Construction / 30% on Handover with 20% deposit"},
-    brochure: "https://www.maf.ae/",
-    floorplan: "https://www.maf.ae/"
+    brochure: "",
+    floorplan: ""
   },
   {
     title: "Athlon by Aldar",
@@ -1351,8 +1346,8 @@ const projects = [
     desc: "Athlon by Aldar is Dubai's first master planned community built entirely around the principle of active living. Developed in partnership with Manchester City Football Club and designed with input from world leading wellbeing experts, Athlon integrates movement into every aspect of daily life. The development spans 1,492 units across nine distinct sub communities in Dubailand, adjacent to Arabian Ranches 3, with unit types ranging from 3 and 4 bedroom townhouses to 3 to 6 bedroom standalone villas.",
     amenities: ["4.6km trail running loop and 2.2km family friendly walking loop","3.7km cycling loop connecting to Al Qudra cycling tracks","Nature loop, bike loop and parklife loop throughout the community","Outdoor fitness nodes and running and cycling tracks","XL pool, splash pad and podium pool","Padel courts, squash courts and basketball courts","Rock climbing wall","Skate park and pump track for mountain biking"],
     payment: {during: 60, on_handover: 40, label: "Payment plan to be confirmed, typical Aldar structure around 60% During Construction / 40% on Handover"},
-    brochure: "https://www.aldar.com/",
-    floorplan: "https://www.aldar.com/"
+    brochure: "",
+    floorplan: ""
   },
   {
     title: "The Wilds Residences by Aldar",
@@ -1368,8 +1363,8 @@ const projects = [
     desc: "The Wilds Residences by Aldar introduces 740 apartments and duplexes within The Wilds master community in Dubailand, one of Dubai's most ambitious nature led residential developments. Located adjacent to Al Barari and Majan along Sheikh Mohammed bin Zayed Road, directly opposite Global Village, the development expands access to a community that previously launched as a villa only phase and sold out rapidly.",
     amenities: ["Nature inspired infinity pool","Theatre room","Pilates and yoga studio","Spa splash pad","Kids lounge and teens lounge","Family lounge","Art studio","Co-working space (The Nook)"],
     payment: {during: 60, on_handover: 40, label: "Payment plan to be confirmed, typical Aldar structure around 60% During Construction / 40% on Handover"},
-    brochure: "https://www.aldar.com/",
-    floorplan: "https://www.aldar.com/"
+    brochure: "",
+    floorplan: ""
   },
   {
     title: "The Meriva Collection by Ellington Properties",
@@ -1385,8 +1380,8 @@ const projects = [
     desc: "The Meriva Collection is a landmark beachfront launch from Ellington Properties on Island B of Dubai Islands. Phase 1, known as Meriva Sunset, introduces six architecturally distinct buildings comprising 903 residences, set within a private pedestrianised enclave defined by flowing waterways and curated landscapes. The collection includes 1, 2 and 3 bedroom apartments alongside an exclusive Signature Penthouses Collection of 3 and 5 bedroom residences with expansive terraces and private pools. The development also features an on-site hospitality element, offering residents a rare blend of residential privacy and resort style service.",
     amenities: ["Private beachfront access","Infinity pools throughout the enclave","Fitness pavilion and Pilates studio","Indoor pool and spa facilities","Lagoon features and flowing waterways","Kids' play zones","Private cinema","Curated social spaces and on-site hospitality"],
     payment: {during: 50, on_handover: 30, label: "20% Deposit / 50% During Construction / 30% on Handover"},
-    brochure: "https://ellingtonproperties.ae/",
-    floorplan: "https://ellingtonproperties.ae/"
+    brochure: "",
+    floorplan: ""
   },
   {
     title: "Soma Residences by Origami Development",
@@ -1402,8 +1397,8 @@ const projects = [
     desc: "Soma Residences is a wellness led launch by Origami Development on Dubai Islands. The name draws on the Greek word for body, reflecting a design approach where light, air and the sensory quality of materials are a primary consideration. The low-rise architecture features a sculptural silhouette in sun-bleached stone, sand-toned surfaces and weathered timber, with generous balconies across every residence. The collection includes 1, 2 and 3 bedroom apartments from 848 to 1,607 sq ft, alongside 3 bedroom duplexes at 2,355 sq ft.",
     amenities: ["Rooftop terrace with padel court","Wellness focused communal spaces","Generous balconies on every residence","Landscaped gardens and outdoor seating","Low-rise, low-density residential setting","Sea facing layouts across the development"],
     payment: {during: 30, on_handover: 50, label: "20% Down Payment / 30% During Construction / 50% on Handover"},
-    brochure: "https://togetherrealestate.ae/projects/soma-residences",
-    floorplan: "https://togetherrealestate.ae/projects/soma-residences"
+    brochure: "",
+    floorplan: ""
   }
 ];
 
@@ -1488,61 +1483,102 @@ async function submitDownload(type) {
   const name = document.getElementById('dlName').value.trim();
   const email = document.getElementById('dlEmail').value.trim();
   const phone = document.getElementById('dlPhone').value.trim();
-  if (!name || !email) { alert('Please enter your name and email to access the documents.'); return; }
+  const hp = document.querySelector('#projectModal [name="_gotcha"]');
+  const box = document.getElementById('downloadSuccess');
+  if (hp && hp.value) return;
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    box.style.display = 'block';
+    box.innerHTML = '<p>Please enter your name and a valid email address.</p>';
+    return;
+  }
+  if (!/^\+\d{8,15}$/.test(phone.replace(/[^\d+]/g, ''))) {
+    box.style.display = 'block';
+    box.innerHTML = '<p>Please enter a mobile number with a country code, for example +971501234567.</p>';
+    return;
+  }
   const docType = type === 'brochure' ? 'Brochure' : 'Floor Plans';
+  const buttons = document.querySelectorAll('.dl-btn');
+  buttons.forEach(function (b) { b.disabled = true; });
+  box.style.display = 'none';
+  let ok = false;
   try {
-    await fetch('https://formspree.io/f/xnjrobnq', {
+    const res = await fetch('https://formspree.io/f/xnjrobnq', {
       method: 'POST',
       headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-      body: JSON.stringify({ name, email, phone, document_requested: docType, property: currentProject.title, _subject: `Document Download: ${docType} — ${currentProject.title}` })
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        phone: phone,
+        document_requested: docType,
+        project: currentProject.title,
+        property: currentProject.title,
+        page: location.href,
+        _subject: 'Document request: ' + docType + ' — ' + currentProject.title
+      })
     });
-  } catch(e) {}
-  document.getElementById('downloadSuccess').style.display = 'block';
+    ok = !!(res && res.ok);
+  } catch (e) { ok = false; }
+  buttons.forEach(function (b) { b.disabled = false; });
+  box.style.display = 'block';
+  if (!ok) {
+    box.innerHTML = '<p>Sorry, that did not send. Please check your connection and try again.</p>';
+    return;
+  }
+  var file = (window.dopDocumentFile && window.dopDocumentFile(currentProject.title, type)) || '';
+  if (file) {
+    box.innerHTML = '<p>Thank you. Your ' + docType.toLowerCase() + ' is ready.</p><p><a class="dl-btn" style="display:inline-block;text-decoration:none" href="' + file + '" download>Download ' + docType + '</a></p>';
+    var link = box.querySelector('a');
+    if (link) link.click();
+  } else {
+    box.innerHTML = '<p>Thank you. We will send the ' + docType.toLowerCase() + ' to you shortly.</p>';
+  }
 }
 
 async function submitForm() {
   const firstName = document.getElementById('firstName').value.trim();
   const phone = document.getElementById('phone').value.trim();
   const email = document.getElementById('email').value.trim();
-  if (!firstName || (!phone && !email)) { alert('Please fill in your name and at least a phone number or email.'); return; }
   const btn = document.querySelector('.form-submit');
+  if (!firstName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (window.dopFormError) window.dopFormError(btn, 'Please enter your name and a valid email address.');
+    else alert('Please enter your name and a valid email address.');
+    return;
+  }
+  if (!/^\+\d{8,15}$/.test(phone.replace(/[^\d+]/g, ''))) {
+    if (window.dopFormError) window.dopFormError(btn, 'Please enter a mobile number with a country code, for example +971501234567.');
+    else alert('Please enter a mobile number with a country code, for example +971501234567.');
+    return;
+  }
   btn.textContent = 'Sending...';
   btn.disabled = true;
+  let ok = false;
   try {
-    await fetch('https://formspree.io/f/xnjrobnq', {
+    const res = await fetch('https://formspree.io/f/xnjrobnq', {
       method: 'POST',
       headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-      body: JSON.stringify({ name: firstName + ' ' + document.getElementById('lastName').value, phone, email, interest: document.getElementById('interest').value, budget: document.getElementById('budget').value, message: document.getElementById('message').value, _subject: 'New Enquiry, Dubai Off Plan Homes' })
+      body: JSON.stringify({
+        name: firstName + ' ' + document.getElementById('lastName').value,
+        phone: phone,
+        email: email,
+        interest: document.getElementById('interest').value,
+        budget: document.getElementById('budget').value,
+        message: document.getElementById('message').value,
+        project: 'Homepage enquiry',
+        page: location.href,
+        _subject: 'New Enquiry, Dubai Off Plan Homes'
+      })
     });
-  } catch(e) {}
+    ok = !!(res && res.ok);
+  } catch (e) { ok = false; }
+  if (!ok) {
+    btn.disabled = false;
+    btn.textContent = btn.getAttribute('data-dop-label') || 'Send Enquiry';
+    if (window.dopFormError) window.dopFormError(btn, 'Sorry, that did not send. Please check your connection and try again.');
+    else alert('Sorry, that did not send. Please check your connection and try again.');
+    return;
+  }
   document.getElementById('contactForm').style.display = 'none';
   document.getElementById('successMsg').style.display = 'block';
-}
-
-function toggleChat() {
-  document.getElementById('chatBubble').classList.toggle('open');
-}
-
-function chatKeydown(e) { if (e.key === 'Enter') sendChat(); }
-
-function sendChat() {
-  const input = document.getElementById('chatInput');
-  const val = input.value.trim();
-  if (!val) return;
-  const msgs = document.querySelector('.chat-messages');
-  const userMsg = document.createElement('div');
-  userMsg.style.cssText = 'text-align:right;font-size:.75rem;color:var(--gold);margin-bottom:10px;padding:8px 12px;background:rgba(201,168,76,.08);border-right:2px solid var(--gold)';
-  userMsg.textContent = val;
-  msgs.appendChild(userMsg);
-  setTimeout(() => {
-    const reply = document.createElement('div');
-    reply.className = 'chat-msg';
-    reply.style.marginTop = '8px';
-    reply.textContent = 'Thanks for your message! Please fill in the contact form below and our team will get back to you shortly.';
-    msgs.appendChild(reply);
-    msgs.scrollTop = msgs.scrollHeight;
-  }, 600);
-  input.value = '';
 }
 
 function toggleFaq(el) {
