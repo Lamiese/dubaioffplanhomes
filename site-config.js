@@ -47,7 +47,7 @@
     "mira-coral-bay-al-mairid-ras-al-khaimah.html",
     "palm-central-frond-d-palm-jebel-ali.html",
     "palm-central-private-residences-palm-jebel-ali.html",
-    "palm-springs-jebel-ali-nakheel-dubai.html",
+    "palm-springs-jebel-ali-eoi-prices-payment-plan.html",
     "raw-district-2-jebel-ali-dubai.html",
     "serra-ghaf-woods-dubai.html",
     "soma-residences-dubai-islands.html",
@@ -55,7 +55,28 @@
     "the-orchids-yas-acres-abu-dhabi.html",
     "tilal-binghatti-dubai.html",
     "valia-emaar-dubai-creek-harbour.html",
-    "wilds-residences-aldar-dubailand.html"
+    "wilds-residences-aldar-dubailand.html",
+    "the-grounds-aldar-dubai-silicon-oasis.html",
+    "shione-beyond-dubai-islands.html",
+    "bay-estate-nakheel-dubai-islands.html",
+    "greencrest-emaar-dubai-hills.html",
+    "serro-emaar-the-heights.html",
+    "serro-2-emaar-the-heights.html",
+    "salva-emaar-the-heights.html",
+    "lyra-ghaf-woods-dubai.html",
+    "st-regis-residences-dubai-islands.html",
+    "creek-haven-emaar-dubai-creek-harbour.html",
+    "creek-bay-emaar-dubai-creek-harbour.html",
+    "the-woods-horizon-sobha-sanctuary.html",
+    "samana-downtown-one-jebel-ali.html",
+    "terra-woods-emaar-expo-living.html",
+    "golf-trails-emaar-south-dubai.html",
+    "grove-ridge-emaar-south-dubai.html",
+    "vista-ridge-emaar-south-dubai.html",
+    "binghatti-vision-iconic-nad-al-sheba.html",
+    "avarra-palace-emaar-business-bay.html",
+    "kamellia-beyond-maritime-city.html",
+    "emaar-200-billion-mega-project-dubai.html",
   ];
 
   var DOCUMENT_FILES = {
@@ -69,6 +90,58 @@
       brochure: "assets/mira-coral-bay/brochure.pdf",
       floorPlans: "",
       presentation: "assets/mira-coral-bay/presentation.pdf"
+    },
+    "greencrest-emaar-dubai-hills.html": {
+      brochure: "assets/greencrest/brochure.pdf",
+      floorPlans: "assets/greencrest/floor-plans.pdf"
+    },
+    "serro-emaar-the-heights.html": {
+      brochure: "assets/serro-salva/brochure.pdf",
+      floorPlans: "assets/serro-salva/floor-plans.pdf"
+    },
+    "salva-emaar-the-heights.html": {
+      brochure: "assets/serro-salva/brochure.pdf",
+      floorPlans: "assets/serro-salva/floor-plans.pdf"
+    },
+    "creek-haven-emaar-dubai-creek-harbour.html": {
+      brochure: "assets/creek-haven/brochure.pdf",
+      floorPlans: "assets/creek-haven/floor-plans.pdf"
+    },
+    "creek-bay-emaar-dubai-creek-harbour.html": {
+      brochure: "assets/creek-bay/brochure.pdf",
+      floorPlans: "assets/creek-bay/floor-plans.pdf"
+    },
+    "terra-woods-emaar-expo-living.html": {
+      brochure: "assets/terra-woods/brochure.pdf",
+      floorPlans: "assets/terra-woods/floor-plans.pdf"
+    },
+    "golf-trails-emaar-south-dubai.html": {
+      brochure: "assets/golf-trails/brochure.pdf",
+      floorPlans: "assets/golf-trails/floor-plans.pdf"
+    },
+    "grove-ridge-emaar-south-dubai.html": {
+      brochure: "assets/grove-ridge/brochure.pdf",
+      floorPlans: "assets/grove-ridge/floor-plans.pdf"
+    },
+    "vista-ridge-emaar-south-dubai.html": {
+      brochure: "assets/vista-ridge/brochure.pdf",
+      floorPlans: "assets/vista-ridge/floor-plans.pdf"
+    },
+    "avarra-palace-emaar-business-bay.html": {
+      brochure: "assets/avarra/brochure.pdf",
+      floorPlans: "assets/avarra/floor-plans.pdf"
+    },
+    "the-woods-horizon-sobha-sanctuary.html": {
+      brochure: "assets/woods-horizon/brochure.pdf",
+      floorPlans: ""
+    },
+    "samana-downtown-one-jebel-ali.html": {
+      brochure: "assets/samana-downtown-one/brochure.pdf",
+      floorPlans: ""
+    },
+    "binghatti-vision-iconic-nad-al-sheba.html": {
+      brochure: "assets/binghatti-vision-iconic/brochure.pdf",
+      floorPlans: ""
     }
   };
 
