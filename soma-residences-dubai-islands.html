@@ -131,6 +131,10 @@ footer a:hover{color:var(--gold)}
   footer{padding:40px 24px}
 }
 </style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/site-config.js"></script>
+<script src="/site.js"></script>
 </head>
 <body>
 
@@ -339,10 +343,21 @@ async function submitForm(){
   if(!fn||(!ph&&!em)){alert('Please fill in your name and at least a phone number or email.');return;}
   const btn=document.querySelector('.form-submit');
   btn.textContent='Sending...';btn.disabled=true;
-  try{
-    await fetch('https://formspree.io/f/xnjrobnq',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+  var __dopOk = false;
+try {
+    var __dopRes = await fetch('https://formspree.io/f/xnjrobnq',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
     body:JSON.stringify({name:fn+' '+document.getElementById('lastName').value,phone:ph,email:em,budget:document.getElementById('budget').value,area:'Soma Residences Dubai Islands',_subject:'Enquiry: Soma Residences by Origami Development'})});
-  }catch(e){}
+  
+__dopOk = !!(__dopRes && __dopRes.ok);
+} catch(e) { __dopOk = false; }
+if (!__dopOk) {
+  var __b = (typeof btn !== 'undefined' && btn) || document.querySelector('.form-submit, button[type="submit"]');
+  if (__b) { __b.disabled = false; __b.textContent = __b.getAttribute('data-dop-label') || 'Send Enquiry'; }
+  if (window.dopFormError) window.dopFormError(__b, 'Sorry, that did not send. Please check your connection and try again.');
+  else alert('Sorry, that did not send. Please check your connection and try again.');
+  return;
+}
+
   document.getElementById('contactForm').style.display='none';
   document.getElementById('successMsg').style.display='block';
 }

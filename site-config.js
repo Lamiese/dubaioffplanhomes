@@ -1,0 +1,137 @@
+/* ============================================================
+   SITE CONFIG — Dubai Off Plan Homes
+   Fill in the values below. Leave a value empty ("") and that
+   feature stays hidden. Nothing in this file is printed on the
+   site while it is empty.
+
+   Placeholders to fill:
+   - turnstileSiteKey   Cloudflare Turnstile site key
+   - whatsappNumber     digits only, with country code, no +
+   - phoneNumber        click-to-call, with + and country code
+   - metaPixelId        Meta (Facebook) Pixel ID
+   - compliance.agentName
+   - compliance.reraBrn
+   - compliance.brokerageName
+   - compliance.orn
+   - trakheesi          per-page DLD Trakheesi permit number
+   - madmounQr          per-page Madmoun QR image path
+   - DOCUMENT_FILES     per-project brochure and floor-plan PDFs
+
+   PDFs live in assets/<project-folder>/brochure.pdf and
+   assets/<project-folder>/floor-plans.pdf. Put the site path in
+   DOCUMENT_FILES. An empty string means the download gate tells
+   the visitor the file will be sent shortly. Do not put a
+   developer website in here.
+   ============================================================ */
+(function () {
+  var PROJECT_PAGES = [
+    "113-residences-al-sufouh-dubai.html",
+    "amali-residences-dubai-water-canal.html",
+    "arancia-yards-city-of-arabia-dubai.html",
+    "arthouse-hills-arjan-dubai.html",
+    "athlon-aldar-dubailand.html",
+    "bashayer-hudayriyat-island-abu-dhabi.html",
+    "binghatti-wraith-al-jaddaf-dubai.html",
+    "ellington-cove-dubai-islands.html",
+    "emaar-al-maryah-island-abu-dhabi.html",
+    "everly-place-ellington-mbr-city.html",
+    "fior-rashid-yachts-marina-dubai.html",
+    "golf-fields-emaar-south-dubai.html",
+    "golf-vale-emaar-south-dubai.html",
+    "hado-beyond-dubai-islands.html",
+    "hudayriyat-golf-estates-abu-dhabi.html",
+    "linar-alef-al-mamzar-sharjah.html",
+    "manchester-city-yas-residences-abu-dhabi.html",
+    "marsa-al-saadiyat-abu-dhabi.html",
+    "meriva-collection-ellington-dubai-islands.html",
+    "mira-coral-bay-al-mairid-ras-al-khaimah.html",
+    "palm-central-frond-d-palm-jebel-ali.html",
+    "palm-central-private-residences-palm-jebel-ali.html",
+    "palm-springs-jebel-ali-nakheel-dubai.html",
+    "raw-district-2-jebel-ali-dubai.html",
+    "serra-ghaf-woods-dubai.html",
+    "soma-residences-dubai-islands.html",
+    "the-next-chapter-jge-2.html",
+    "the-orchids-yas-acres-abu-dhabi.html",
+    "tilal-binghatti-dubai.html",
+    "valia-emaar-dubai-creek-harbour.html",
+    "wilds-residences-aldar-dubailand.html"
+  ];
+
+  var DOCUMENT_FILES = {
+    "palm-central-frond-d-palm-jebel-ali.html": {
+      brochure: "assets/palm-central-frond-d/brochure.pdf",
+      floorPlans: ""
+    }
+  };
+
+  var documents = {};
+  for (var i = 0; i < PROJECT_PAGES.length; i++) {
+    documents[PROJECT_PAGES[i]] = { brochure: "", floorPlans: "" };
+  }
+  for (var page in DOCUMENT_FILES) {
+    if (!Object.prototype.hasOwnProperty.call(DOCUMENT_FILES, page)) continue;
+    documents[page] = {
+      brochure: DOCUMENT_FILES[page].brochure || "",
+      floorPlans: DOCUMENT_FILES[page].floorPlans || ""
+    };
+  }
+
+  window.SITE_CONFIG = {
+    /* Cloudflare Turnstile site key. Empty = honeypot only, no widget. */
+    turnstileSiteKey: "",
+
+    /* WhatsApp number, digits only with country code. Example: 971501234567. Empty = button hidden. */
+    whatsappNumber: "",
+    whatsappMessage: "Hello, I would like to ask about off-plan property in Dubai.",
+
+    /* Click-to-call number with + and country code. Example: +971501234567. Empty = button hidden. */
+    phoneNumber: "",
+
+    /* Meta Pixel ID. Empty = pixel not loaded. */
+    metaPixelId: "",
+
+    /* Licensing. Any empty field is omitted. All empty = no licensing block. */
+    compliance: {
+      agentName: "",
+      reraBrn: "",
+      brokerageName: "",
+      orn: ""
+    },
+
+    /* Per-page DLD Trakheesi permit numbers, keyed by filename. */
+    trakheesi: {
+      /* "palm-central-frond-d-palm-jebel-ali.html": "" */
+    },
+
+    /* Per-page Madmoun QR image paths, keyed by filename. */
+    madmounQr: {
+      /* "palm-central-frond-d-palm-jebel-ali.html": "assets/palm-central-frond-d/madmoun-qr.png" */
+    },
+
+    documents: documents,
+    projectPages: PROJECT_PAGES,
+
+    /* Homepage modal titles -> project page, so a PDF added above is offered there too. */
+    titlePages: {
+      "Golf Vale by Emaar Properties": "golf-vale-emaar-south-dubai.html",
+      "Tilal Binghatti": "tilal-binghatti-dubai.html",
+      "Fior by Emaar Properties": "fior-rashid-yachts-marina-dubai.html",
+      "Amali Residences": "amali-residences-dubai-water-canal.html",
+      "Manchester City Yas Residences by Ohana": "manchester-city-yas-residences-abu-dhabi.html",
+      "Arthouse Hills by Adaan Developments": "arthouse-hills-arjan-dubai.html",
+      "Palm Central Private Residences by Nakheel": "palm-central-private-residences-palm-jebel-ali.html",
+      "Arancia Yards by Beyond": "arancia-yards-city-of-arabia-dubai.html",
+      "Binghatti Wraith by Binghatti": "binghatti-wraith-al-jaddaf-dubai.html",
+      "The Orchids at Yas Acres by Aldar": "the-orchids-yas-acres-abu-dhabi.html",
+      "Everly Place by Ellington Properties": "everly-place-ellington-mbr-city.html",
+      "Ellington Cove by Ellington Properties": "ellington-cove-dubai-islands.html",
+      "Hado by Beyond": "hado-beyond-dubai-islands.html",
+      "Serra at Ghaf Woods by Majid Al Futtaim": "serra-ghaf-woods-dubai.html",
+      "Athlon by Aldar": "athlon-aldar-dubailand.html",
+      "The Wilds Residences by Aldar": "wilds-residences-aldar-dubailand.html",
+      "The Meriva Collection by Ellington Properties": "meriva-collection-ellington-dubai-islands.html",
+      "Soma Residences by Origami Development": "soma-residences-dubai-islands.html"
+    }
+  };
+})();

@@ -117,6 +117,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .mobile-menu-close{position:absolute;top:24px;right:28px;background:none;border:none;color:var(--gold);font-size:1.8rem;cursor:pointer}
 @media(max-width:768px){.nav-links,.nav-cta{display:none}.hamburger{display:flex}}
 </style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/site-config.js"></script>
+<script src="/site.js"></script>
 </head>
 <body>
 
@@ -269,8 +273,9 @@ async function submitReg() {
   if (!first || (!email && !phone)) { alert('Please enter your name and at least an email or phone number.'); return; }
   const btn = document.querySelector('.form-submit');
   btn.textContent = 'Registering...'; btn.disabled = true;
-  try {
-    await fetch('https://formspree.io/f/xnjrobnq', {
+  var __dopOk = false;
+try {
+    var __dopRes = await fetch('https://formspree.io/f/xnjrobnq', {
       method: 'POST',
       headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
       body: JSON.stringify({
@@ -281,7 +286,17 @@ async function submitReg() {
         _subject: 'Register Interest, Emaar AED 200B Mega Project'
       })
     });
-  } catch(e) {}
+  
+__dopOk = !!(__dopRes && __dopRes.ok);
+} catch(e) { __dopOk = false; }
+if (!__dopOk) {
+  var __b = (typeof btn !== 'undefined' && btn) || document.querySelector('.form-submit, button[type="submit"]');
+  if (__b) { __b.disabled = false; __b.textContent = __b.getAttribute('data-dop-label') || 'Send Enquiry'; }
+  if (window.dopFormError) window.dopFormError(__b, 'Sorry, that did not send. Please check your connection and try again.');
+  else alert('Sorry, that did not send. Please check your connection and try again.');
+  return;
+}
+
   document.getElementById('registerFormInner').style.display = 'none';
   document.getElementById('regSuccess').style.display = 'block';
 }
