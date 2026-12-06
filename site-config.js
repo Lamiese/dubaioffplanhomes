@@ -62,18 +62,26 @@
     "palm-central-frond-d-palm-jebel-ali.html": {
       brochure: "assets/palm-central-frond-d/brochure.pdf",
       floorPlans: ""
+    },
+    /* Mira Coral Bay. Floor plans are not in the repo yet.
+       presentation is the 19-page Richmond Residences deck. */
+    "mira-coral-bay-al-mairid-ras-al-khaimah.html": {
+      brochure: "assets/mira-coral-bay/brochure.pdf",
+      floorPlans: "",
+      presentation: "assets/mira-coral-bay/presentation.pdf"
     }
   };
 
   var documents = {};
   for (var i = 0; i < PROJECT_PAGES.length; i++) {
-    documents[PROJECT_PAGES[i]] = { brochure: "", floorPlans: "" };
+    documents[PROJECT_PAGES[i]] = { brochure: "", floorPlans: "", presentation: "" };
   }
   for (var page in DOCUMENT_FILES) {
     if (!Object.prototype.hasOwnProperty.call(DOCUMENT_FILES, page)) continue;
     documents[page] = {
       brochure: DOCUMENT_FILES[page].brochure || "",
-      floorPlans: DOCUMENT_FILES[page].floorPlans || ""
+      floorPlans: DOCUMENT_FILES[page].floorPlans || "",
+      presentation: DOCUMENT_FILES[page].presentation || ""
     };
   }
 
