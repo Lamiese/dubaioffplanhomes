@@ -142,6 +142,34 @@
     "binghatti-vision-iconic-nad-al-sheba.html": {
       brochure: "assets/binghatti-vision-iconic/brochure.pdf",
       floorPlans: ""
+    },
+    "bay-estate-nakheel-dubai-islands.html": {
+      brochure: "assets/bay-estate/brochure.pdf",
+      floorPlans: "assets/bay-estate/floor-plans.pdf",
+      presentation: "assets/bay-estate/prices-payment-plans.pdf",
+      labels: {
+        presentation: "Prices and payment plans"
+      }
+    },
+    "serro-2-emaar-the-heights.html": {
+      brochure: "assets/serro-2/brochure.pdf",
+      floorPlans: "assets/serro-2/floor-plans.pdf",
+      labels: {
+        brochure: "Official Salva & Serro brochure (includes Serro 2)",
+        floorPlans: "Phase 1 Salva and Serro floor plans"
+      }
+    },
+    "lyra-ghaf-woods-dubai.html": {
+      brochure: "assets/lyra/brochure.pdf",
+      floorPlans: ""
+    },
+    "st-regis-residences-dubai-islands.html": {
+      brochure: "assets/st-regis/brochure.pdf",
+      floorPlans: "",
+      presentation: "assets/st-regis/factsheet.pdf",
+      labels: {
+        presentation: "Factsheet"
+      }
     }
   };
 
@@ -154,7 +182,8 @@
     documents[page] = {
       brochure: DOCUMENT_FILES[page].brochure || "",
       floorPlans: DOCUMENT_FILES[page].floorPlans || "",
-      presentation: DOCUMENT_FILES[page].presentation || ""
+      presentation: DOCUMENT_FILES[page].presentation || "",
+      labels: DOCUMENT_FILES[page].labels || null
     };
   }
 

@@ -622,8 +622,25 @@
     if (document.querySelector(".dop-actions")) return;
     var bar = document.createElement("div");
     bar.className = "dop-actions";
+    function buttonLabel(kind) {
+      var entry = (cfg.documents || {})[pageFile()] || {};
+      if (entry.labels && entry.labels[kind]) return entry.labels[kind];
+      if (kind === "floorPlans") return "Download floor plans";
+      if (kind === "presentation") return "Download full presentation";
+      return "Download brochure";
+    }
+    function addGateButton(kind, alt) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("data-kind", kind);
+      if (alt) button.className = "dop-alt";
+      button.textContent = buttonLabel(kind);
+      bar.appendChild(button);
+    }
+    addGateButton("brochure", false);
+    addGateButton("floorPlans", true);
     var presentationReady = window.dopDocumentFile(projectName(), "presentation");
-    bar.innerHTML = '<button type="button" data-kind="brochure">Download brochure</button><button type="button" class="dop-alt" data-kind="floorPlans">Download floor plans</button>' + (presentationReady ? '<button type="button" class="dop-alt" data-kind="presentation">Download full presentation</button>' : '');
+    if (presentationReady) addGateButton("presentation", true);
     var anchor = document.querySelector(".stats-bar") || document.querySelector(".hero") || document.querySelector(".article-hero");
     if (anchor && anchor.parentNode) anchor.insertAdjacentElement("afterend", bar);
     else {
@@ -659,10 +676,10 @@
     document.body.appendChild(overlay);
     addTurnstileSlot(overlay.querySelector("form"));
 
-    function open(kind) {
+    function open(kind, buttonText) {
       gateKind = kind;
       var label = kind === "floorPlans" ? "floor plans" : (kind === "presentation" ? "presentation" : "brochure");
-      overlay.querySelector("#dopGateTitle").textContent = "Download " + label;
+      overlay.querySelector("#dopGateTitle").textContent = buttonText || ("Download " + label);
       overlay.querySelector(".dop-formwrap").style.display = "block";
       overlay.querySelector(".dop-thanks").style.display = "none";
       overlay.querySelector("#dopGateError").style.display = "none";
@@ -672,7 +689,7 @@
     bar.addEventListener("click", function (e) {
       var btn = e.target.closest("button");
       if (!btn) return;
-      open(btn.getAttribute("data-kind") || "brochure");
+      open(btn.getAttribute("data-kind") || "brochure", btn.textContent);
     });
     overlay.querySelector(".dop-close").addEventListener("click", close);
     overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
@@ -699,7 +716,9 @@
       var btn = form.querySelector(".dop-submit");
       btn.disabled = true;
       btn.textContent = "Sending...";
-      var kindLabel = gateKind === "floorPlans" ? "Floor plans" : (gateKind === "presentation" ? "Presentation" : "Brochure");
+      var entry = (cfg.documents || {})[pageFile()] || {};
+      var custom = entry.labels && entry.labels[gateKind];
+      var kindLabel = custom || (gateKind === "floorPlans" ? "Floor plans" : (gateKind === "presentation" ? "Presentation" : "Brochure"));
       var project = projectName();
       fetch(FORM_URL, {
         method: "POST",
