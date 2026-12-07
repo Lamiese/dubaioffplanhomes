@@ -763,6 +763,44 @@
     });
   }
 
+  /* Tawk.to live chat. Moves the bubble up on phones when a page has a
+     fixed bar along the bottom, and records chats in Google Analytics. */
+  function liveChat() {
+    if (!cfg.tawkSrc || window.__dopTawk) return;
+    window.__dopTawk = true;
+    var lift = 20;
+    if (window.innerWidth < 900) {
+      var all = document.body ? document.body.getElementsByTagName("*") : [];
+      for (var i = 0; i < all.length; i++) {
+        var st = window.getComputedStyle(all[i]);
+        if (st.position !== "fixed" || st.display === "none" || st.visibility === "hidden") continue;
+        var r = all[i].getBoundingClientRect();
+        if (r.height > 0 && r.height < 160 && r.width > window.innerWidth * 0.6 && r.bottom >= window.innerHeight - 2) {
+          lift = Math.max(lift, Math.round(r.height) + 16);
+        }
+      }
+    }
+    var api = window.Tawk_API = window.Tawk_API || {};
+    window.Tawk_LoadStart = new Date();
+    api.customStyle = { visibility: {
+      desktop: { position: "br", xOffset: 20, yOffset: 20 },
+      mobile: { position: "br", xOffset: 12, yOffset: lift }
+    } };
+    function track(name) {
+      try {
+        if (typeof window.gtag === "function") window.gtag("event", name, { project: projectName(), page_location: location.href });
+      } catch (e) {}
+    }
+    api.onChatStarted = function () { track("chat_started"); };
+    api.onOfflineSubmit = function () { track("chat_offline_message"); };
+    var s1 = document.createElement("script");
+    s1.async = true;
+    s1.src = cfg.tawkSrc;
+    s1.charset = "UTF-8";
+    s1.setAttribute("crossorigin", "*");
+    document.body.appendChild(s1);
+  }
+
   function boot() {
     injectStyles();
     patchGtag();
@@ -781,6 +819,7 @@
     metaPixel();
     buildGate();
     loadTurnstile();
+    liveChat();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

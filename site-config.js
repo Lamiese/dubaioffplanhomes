@@ -201,6 +201,9 @@
     /* Click-to-call number with + and country code. Example: +971501234567. Empty = button hidden. */
     phoneNumber: "",
 
+    /* Tawk.to live chat script address. Empty = no chat. */
+    tawkSrc: "https://embed.tawk.to/6b16db0935d31341c7066373/1k98kf7ns",
+
     /* Meta Pixel ID. Empty = pixel not loaded. */
     metaPixelId: "",
 
