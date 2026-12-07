@@ -82,7 +82,7 @@
     <loc>https://www.dubaioffplanhomes.com/blog.html</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.dubaioffplanhomes.com/buying-off-plan-dubai-uk-resident.html</loc>
@@ -591,6 +591,24 @@
   <url>
     <loc>https://www.dubaioffplanhomes.com/will-dubai-property-prices-drop-further-2026.html</loc>
     <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.dubaioffplanhomes.com/rosehill-emaar-dubai-hills.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.dubaioffplanhomes.com/six-senses-residences-dubai-marina.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.dubaioffplanhomes.com/palace-by-the-beach-emaar-beachfront.html</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

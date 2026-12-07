@@ -77,6 +77,9 @@
     "avarra-palace-emaar-business-bay.html",
     "kamellia-beyond-maritime-city.html",
     "emaar-200-billion-mega-project-dubai.html",
+    "rosehill-emaar-dubai-hills.html",
+    "six-senses-residences-dubai-marina.html",
+    "palace-by-the-beach-emaar-beachfront.html",
   ];
 
   var DOCUMENT_FILES = {
