@@ -236,9 +236,14 @@
           headers: { "Content-Type": "application/json" }
         }));
       }
-      return origFetch.call(this, url, prepared.opts).then(function (res) {
+      var dest = cfg.formEndpoint ? cfg.formEndpoint : url;
+      return origFetch.call(this, dest, prepared.opts).then(function (res) {
+        resetTurnstile();
         if (res && res.ok && !prepared.skipTrack) window.dopTrackLead(prepared.project);
         return res;
+      }, function (err) {
+        resetTurnstile();
+        throw err;
       });
     };
   }
@@ -289,6 +294,15 @@
       return;
     }
     if ((form.getAttribute("action") || "").indexOf("formspree.io") !== -1) {
+      if (cfg.formEndpoint) {
+        form.setAttribute("action", cfg.formEndpoint);
+        var tok = turnstileToken(form);
+        if (tok) {
+          var tf = form.querySelector('input[name="cf-turnstile-response"]');
+          if (!tf) { tf = document.createElement("input"); tf.type = "hidden"; tf.name = "cf-turnstile-response"; form.appendChild(tf); }
+          tf.value = tok;
+        }
+      }
       if (!form.querySelector('input[name="page"]')) {
         var page = document.createElement("input");
         page.type = "hidden";
@@ -432,6 +446,31 @@
     var btn = box.querySelector("button, .form-submit, .dl-btn, .dop-submit");
     if (btn && btn.parentNode) btn.parentNode.insertBefore(slot, btn);
     else box.appendChild(slot);
+  }
+
+  /* Turnstile pass codes work once. After each send, get a fresh one. */
+  function resetTurnstile() {
+    if (!cfg.turnstileSiteKey || !window.turnstile) return;
+    var slots = document.querySelectorAll(".dop-turnstile[data-rendered]");
+    for (var i = 0; i < slots.length; i++) {
+      slots[i].removeAttribute("data-token");
+      try { window.turnstile.reset(slots[i]); } catch (e) {}
+    }
+  }
+
+  /* Message for people returning from a plain form post. */
+  function sentNotice() {
+    var m = /[?&]enquiry=(sent|failed)/.exec(location.search || "");
+    if (!m) return;
+    var ok = m[1] === "sent";
+    if (ok) window.dopTrackLead(projectName());
+    var box = document.createElement("div");
+    box.setAttribute("role", "status");
+    box.style.cssText = "position:fixed;left:50%;top:90px;transform:translateX(-50%);z-index:2000;background:#1a1a1a;border:1px solid #c9a84c;color:#f5f2ec;padding:16px 22px;font-family:Montserrat,sans-serif;font-size:.85rem;max-width:90vw;text-align:center";
+    box.textContent = ok ? "Thank you, your enquiry has been sent. We will be in touch shortly." : "Sorry, your enquiry did not send. Please try again or use the live chat.";
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 8000);
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
   }
 
   function loadTurnstile() {
@@ -820,6 +859,7 @@
     buildGate();
     loadTurnstile();
     liveChat();
+    sentNotice();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
