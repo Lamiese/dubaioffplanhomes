@@ -192,7 +192,7 @@
 
   window.SITE_CONFIG = {
     /* Cloudflare Turnstile site key. Empty = honeypot only, no widget. */
-    turnstileSiteKey: "",
+    turnstileSiteKey: "0x4AAAAAAGnJiQQA3KoyU_Zg",
 
     /* WhatsApp number, digits only with country code. Example: 971501234567. Empty = button hidden. */
     whatsappNumber: "",
