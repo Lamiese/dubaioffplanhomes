@@ -98,6 +98,7 @@ footer a{color:var(--gold);text-decoration:none}
 
 <div class="article-wrap">
   <div class="article-body">
+<div style="margin:22px 0;padding:18px 20px;border:1px solid rgba(201,168,76,.4);background:#171717"><p style="margin:0 0 12px;color:#f5f2ec;font-size:.86rem;line-height:1.65">A shortlist should include a written price, payment schedule and project registration details.</p><a data-shortlist href="contact.html?area=Dubai&amp;via=buyer-checklist" style="display:inline-block;background:#c9a84c;color:#111;padding:13px 18px;font-weight:600;font-size:.76rem;text-decoration:none;line-height:1.45">Request a shortlist</a></div><p style="font-size:.82rem;line-height:1.6"><a style="color:var(--gold)" href="https://dubailand.gov.ae/en/eservices/real-estate-project-status-landing/" rel="noopener">Check Dubai project status with DLD</a> · <a style="color:var(--gold)" href="buying-off-plan-dubai-uk-resident.html">UK buyer guide</a> · <a style="color:var(--gold)" href="payment-plan-calculator.html">Model payments</a>.</p>
     
 <h2>Off Plan Buying in Dubai Is Rewarding but Requires Care</h2>
 <p>Dubai's off plan market has created significant wealth for many investors, but it has also caught out buyers who moved too quickly or skipped important due diligence steps. This guide covers the most common mistakes we see buyers make, so you can avoid them.</p>
@@ -150,7 +151,7 @@ footer a{color:var(--gold);text-decoration:none}
             </select>
           </div>
           <button type="submit" class="form-submit">Send Enquiry</button>
-          <p class="form-note">100% free. Never shared.</p>
+          <p class="form-note">Free enquiry. We introduce you to a licensed agent. <a style="color:#c9a84c" href="privacy.html">Privacy notice</a>.</p>
         </form>
       </div>
       <div class="form-success" id="formSuccess">
@@ -187,5 +188,6 @@ async function handleSubmit(e) {
   } catch(err) { btn.textContent='Send Enquiry'; btn.disabled=false; }
 }
 </script>
+<script>(function(){var p=new URLSearchParams(location.search);var keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];document.querySelectorAll('a[data-shortlist]').forEach(function(a){var u=new URL(a.href,location.href);keys.forEach(function(k){var v=p.get(k);if(v&&/^[a-zA-Z0-9_. -]{1,80}$/.test(v))u.searchParams.set(k,v);});a.href=u.toString();});})();</script>
 </body>
 </html>

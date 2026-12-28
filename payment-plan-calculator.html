@@ -251,6 +251,7 @@ footer a:hover{color:var(--gold)}
 </div>
 
 <div class="register-box" id="register">
+<div style="margin:22px 0;padding:18px 20px;border:1px solid rgba(201,168,76,.4);background:#171717"><p style="margin:0 0 12px;color:#f5f2ec;font-size:.86rem;line-height:1.65">The model is indicative. Share your budget and preferred location and ask for a written schedule for actual available units.</p><a data-shortlist href="contact.html?area=Dubai&amp;via=calculator" style="display:inline-block;background:#c9a84c;color:#111;padding:13px 18px;font-weight:600;font-size:.76rem;text-decoration:none;line-height:1.45">Request a payment-plan shortlist</a></div>
   <h3>Want the Exact Payment Plan for a Live Project?</h3>
   <p>This calculator gives indicative figures. Register below and we will send you the confirmed payment plan, floor plans and pricing for any project you are interested in, free of charge.</p>
   <div class="register-form">
@@ -263,7 +264,7 @@ footer a:hover{color:var(--gold)}
       <div class="form-group"><input type="tel" id="regPhone" placeholder="Phone / WhatsApp"></div>
       <div class="form-group"><input type="text" id="regProject" placeholder="Project You're Interested In (optional)"></div>
       <button class="form-submit" onclick="submitReg()">Send My Enquiry</button>
-      <div class="form-note">100% free service. Your details will never be shared.</div>
+      <div class="form-note">100% free service. Your enquiry is passed to a licensed agent for a response. See our <a style="color:#c9a84c" href="privacy.html">privacy notice</a>.</div>
     </div>
     <div class="success-msg" id="regSuccess"><p>Thank you, we will be in touch shortly with the details you need.</p></div>
   </div>
@@ -404,5 +405,6 @@ if (!__dopOk) {
 
 calculate();
 </script>
+<script>(function(){var p=new URLSearchParams(location.search);var keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];document.querySelectorAll('a[data-shortlist]').forEach(function(a){var u=new URL(a.href,location.href);keys.forEach(function(k){var v=p.get(k);if(v&&/^[a-zA-Z0-9_. -]{1,80}$/.test(v))u.searchParams.set(k,v);});a.href=u.toString();});})();</script>
 </body>
 </html>

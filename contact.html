@@ -77,7 +77,7 @@ footer a{color:var(--grey);margin:0 8px}
   <h1>Get a property shortlist matched to your budget</h1>
   <p>Tell us what you are looking for. A licensed agent can check suitable projects, available units, current prices and payment schedules. The buyer service is free; there is no obligation to buy.</p>
   <div id="areaContext" style="display:none;color:var(--gold);margin-bottom:14px"></div>
-  <p style="font-size:.83rem">Prefer to ask about one property? Select it below or tell us in the notes.</p>
+  <p style="font-size:.83rem">Prefer to ask about one property? Select it below or tell us in the notes. Your request goes to a licensed agent for a reply, not a reservation or payment. <a href="about.html" style="color:var(--gold)">How it works</a>.</p>
   <form id="contactLead" action="https://formspree.io/f/xnjrobnq" method="POST">
     <input type="hidden" name="_subject" value="Property shortlist request">
     <input type="hidden" name="project" id="leadProject" value="Property shortlist">
@@ -119,8 +119,9 @@ footer a{color:var(--grey);margin:0 8px}
  var p=new URLSearchParams(location.search), form=document.getElementById('contactLead'), area=document.getElementById('cArea'), project=document.getElementById('leadProject'), context=document.getElementById('areaContext');
  var selected=p.get('area');
  if(selected&&Array.prototype.some.call(area.options,function(o){return o.value===selected;})){area.value=selected;context.textContent='Your interest: '+selected;context.style.display='block';}
- function updateProject(){project.value=area.value||'Property shortlist';}
- area.addEventListener('change',function(){updateProject();context.style.display='none';});updateProject();
+ var knownProjects={'Golf Vale':'Emaar South','Golf Fields':'Emaar South','Golf Trails':'Emaar South','Vista Ridge':'Emaar South','Grove Ridge':'Emaar South'}; var requested=p.get('project'); if(requested&&Object.prototype.hasOwnProperty.call(knownProjects,requested)&&knownProjects[requested]===area.value){context.textContent='Your interest: '+requested+' · '+area.value;context.style.display='block';}else{requested='';}
+ function updateProject(){project.value=requested&&knownProjects[requested]===area.value?requested:(area.value||'Property shortlist');}
+ area.addEventListener('change',function(){requested='';updateProject();context.style.display='none';});updateProject();
  var source=p.get('via'); if(source&&/^[a-zA-Z0-9_-]{1,40}$/.test(source))document.getElementById('leadLanding').value=source;
  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){var v=p.get(k);if(v&&/^[a-zA-Z0-9_. -]{1,80}$/.test(v)){var input=document.createElement('input');input.type='hidden';input.name=k;input.value=v;form.appendChild(input);}});
 })();

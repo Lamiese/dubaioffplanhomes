@@ -166,7 +166,7 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:40px 6
   <p>Exclusive access to the latest off plan developments across Dubai, from Emaar, Nakheel, Binghatti and beyond. Expert guidance and 100% free service.</p>
   <div class="hero-btns">
     <a href="#projects" class="btn-primary">Browse Developments</a>
-    <a href="#contact" class="btn-outline">Free Consultation</a>
+    <a data-shortlist href="contact.html?area=Dubai&amp;via=developments" class="btn-outline">Get my property shortlist</a>
   </div>
 </div>
 
@@ -790,7 +790,7 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:40px 6
         <select id="budget"><option value="">Select budget</option><option>Under 1 Million</option><option>1M – 2M</option><option>2M – 5M</option><option>5M – 10M</option><option>10M+</option></select>
       </div>
       <button class="form-submit" onclick="submitForm()">Send Enquiry, It's Free</button>
-      <div class="form-note">100% free service. Your details will never be shared.</div>
+      <div class="form-note">100% free service. Your enquiry is passed to a licensed agent for a response. See our <a style="color:#c9a84c" href="privacy.html">privacy notice</a>.</div>
     </div>
     <div class="success-msg" id="successMsg">
       <h3>Thank You!</h3>
@@ -857,5 +857,6 @@ if (!__dopOk) {
   document.getElementById('successMsg').style.display = 'block';
 }
 </script>
+<script>(function(){var p=new URLSearchParams(location.search);var keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];document.querySelectorAll('a[data-shortlist]').forEach(function(a){var u=new URL(a.href,location.href);keys.forEach(function(k){var v=p.get(k);if(v&&/^[a-zA-Z0-9_. -]{1,80}$/.test(v))u.searchParams.set(k,v);});a.href=u.toString();});})();</script>
 </body>
 </html>
