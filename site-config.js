@@ -201,7 +201,7 @@
     /* Click-to-call number with + and country code. Example: +971501234567. Empty = button hidden. */
     phoneNumber: "",
 
-    /* Lead checker (Cloudflare Worker) address. Empty = forms post straight to Formspree. */
+    /* Lead checker URL. Activate only AFTER deploying and testing the Worker with a new private Formspree endpoint. Empty preserves existing enquiries but does not enforce server-side verification. */
     formEndpoint: "",
 
     /* Tawk.to live chat script address. Empty = no chat. */

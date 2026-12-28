@@ -1,121 +1,83 @@
-/*
-  Dubai Off Plan Homes: lead checker (Cloudflare Worker)
-
-  Every website form sends here instead of straight to Formspree.
-  The worker checks the Cloudflare Turnstile pass code, and only forwards
-  genuine enquiries to the private Formspree form. Bots never see that address.
-
-  Settings to add in Cloudflare (Worker > Settings > Variables and Secrets):
-    TURNSTILE_SECRET  (type: Secret) the Turnstile Secret Key
-    FORMSPREE_URL     (type: Secret) the new Formspree form address, e.g. https://formspree.io/f/abcd1234
-*/
-
-const ALLOWED_ORIGINS = [
-  "https://www.dubaioffplanhomes.com",
-  "https://dubaioffplanhomes.com",
-];
-const ALLOWED_HOSTNAMES = ["www.dubaioffplanhomes.com", "dubaioffplanhomes.com"];
-const SITE = "https://www.dubaioffplanhomes.com/";
-
-function cors(origin) {
-  const allow = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
-  return {
-    "Access-Control-Allow-Origin": allow,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Accept",
-    "Access-Control-Max-Age": "86400",
-    "Vary": "Origin",
-  };
+// Deploy as a Cloudflare Worker module. Set TURNSTILE_SECRET and
+// FORMSPREE_URL as Worker secrets (a NEW, unpublished Formspree endpoint).
+const ORIGINS = ["https://www.dubaioffplanhomes.com", "https://dubaioffplanhomes.com"];
+const HOSTS = ORIGINS.map(x => new URL(x).hostname);
+const MAX_BODY = 32768;
+const FIELDS = ["name", "first", "last", "firstName", "lastName", "email", "phone", "budget", "message", "project", "property", "area", "interest", "purpose", "unit_type", "document_requested", "request", "code", "country", "page"];
+function headers(origin) {
+  return { "Access-Control-Allow-Origin": ORIGINS.includes(origin) ? origin : ORIGINS[0],
+    "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Accept",
+    "Vary": "Origin", "Cache-Control": "no-store" };
 }
-
-function json(body, status, origin) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { "Content-Type": "application/json", ...cors(origin) },
-  });
+function reply(request, origin, body, status) {
+  const json = (request.headers.get("Accept") || "").includes("application/json") ||
+    (request.headers.get("Content-Type") || "").includes("application/json");
+  if (json || request.method !== "POST") return new Response(JSON.stringify(body), {
+    status, headers: { ...headers(origin), "Content-Type": "application/json" } });
+  let page = ORIGINS[0] + "/";
+  try { const ref = new URL(request.headers.get("Referer")); if (ORIGINS.includes(ref.origin)) page = ref.origin + ref.pathname; } catch {}
+  return new Response(null, { status: 303, headers: { ...headers(origin), Location: page + (body.ok ? "?enquiry=sent#enquire" : "?enquiry=failed#enquire") } });
 }
-
-// Send people who used a plain (non-JavaScript) form back to the page they came from.
-function backToPage(request, ok) {
-  let target = SITE;
-  const ref = request.headers.get("Referer") || "";
-  try {
-    const u = new URL(ref);
-    if (ALLOWED_HOSTNAMES.includes(u.hostname)) target = u.origin + u.pathname;
-  } catch (e) {}
-  return Response.redirect(target + (ok ? "?enquiry=sent#enquire" : "?enquiry=failed#enquire"), 303);
+function endpoint(value) {
+  try { const u = new URL(value); return u.protocol === "https:" && u.hostname === "formspree.io" && !u.username && !u.password && !u.port && /^\/f\/[a-zA-Z0-9]+$/.test(u.pathname) && !u.search && !u.hash; } catch { return false; }
 }
-
 async function readBody(request) {
+  const reader = request.body?.getReader();
+  if (!reader) throw new Error("empty");
+  let size = 0, chunks = [];
+  try { for (;;) { const { done, value } = await reader.read(); if (done) break; size += value.byteLength; if (size > MAX_BODY) { await reader.cancel(); throw new Error("large"); } chunks.push(value); } } finally { reader.releaseLock(); }
+  const bytes = new Uint8Array(size); let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
   const type = request.headers.get("Content-Type") || "";
+  const body = new Response(bytes, { headers: { "Content-Type": type } });
   if (type.includes("application/json")) {
-    const data = await request.json();
-    return data && typeof data === "object" ? data : {};
+    const data = await body.json();
+    if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("invalid");
+    return data;
   }
-  const form = await request.formData();
-  const data = {};
-  for (const [key, value] of form.entries()) {
-    if (typeof value === "string") data[key] = value;
-  }
-  return data;
+  if (!/^(multipart\/form-data|application\/x-www-form-urlencoded)/i.test(type)) throw new Error("unsupported");
+  return Object.fromEntries(await body.formData());
 }
-
-async function checkTurnstile(token, ip, secret) {
-  if (!token || !secret) return false;
-  const body = new FormData();
-  body.append("secret", secret);
-  body.append("response", token);
-  if (ip) body.append("remoteip", ip);
+async function verify(token, ip, secret) {
+  const body = new URLSearchParams({ secret, response: token });
+  if (ip) body.set("remoteip", ip);
   const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
-  const out = await res.json();
-  return out.success === true && ALLOWED_HOSTNAMES.includes(out.hostname);
+  if (!res.ok) throw new Error("verification unavailable");
+  const result = await res.json();
+  return result.success === true && HOSTS.includes(result.hostname);
 }
-
+function clean(data) {
+  const out = {};
+  for (const key of FIELDS) {
+    if (typeof data[key] === "string") out[key] = data[key].trim().slice(0, key === "message" ? 4000 : 500);
+  }
+  out.name = out.name || [out.first || out.firstName, out.last || out.lastName].filter(Boolean).join(" ");
+  out.phone = (out.phone || "").replace(/[\s().-]/g, "");
+  if (!out.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(out.email || "") || !/^\+[1-9]\d{7,14}$/.test(out.phone)) return null;
+  try { const u = new URL(out.page || "/", ORIGINS[0]); out.page = ORIGINS.includes(u.origin) ? u.origin + u.pathname : ORIGINS[0] + "/"; } catch { out.page = ORIGINS[0] + "/"; }
+  out._subject = "Dubai Off Plan Homes enquiry";
+  return out;
+}
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
-    const wantsJson = (request.headers.get("Accept") || "").includes("application/json")
-      || (request.headers.get("Content-Type") || "").includes("application/json");
-
-    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
-    if (request.method !== "POST") return json({ ok: false, error: "Not found" }, 404, origin);
-    if (origin && !ALLOWED_ORIGINS.includes(origin)) return json({ ok: false, error: "Not allowed" }, 403, origin);
-
+    const fail = (status, error) => reply(request, origin, { ok: false, error }, status);
+    if (origin && !ORIGINS.includes(origin)) return new Response("Not allowed", { status: 403, headers: headers(origin) });
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: headers(origin) });
+    if (request.method !== "POST") return fail(405, "Method not allowed");
+    if (!env.TURNSTILE_SECRET || !endpoint(env.FORMSPREE_URL)) return fail(503, "Enquiries are temporarily unavailable.");
     let data;
+    try { data = await readBody(request); } catch { return fail(400, "Invalid enquiry."); }
+    if (data._gotcha || data.website) return reply(request, origin, { ok: true, delivered: false }, 200);
+    const token = data["cf-turnstile-response"];
+    if (typeof token !== "string" || !token || token.length > 2048) return fail(403, "Please complete the security check.");
+    const lead = clean(data);
+    if (!lead) return fail(422, "Please enter your name, email and international phone number.");
     try {
-      data = await readBody(request);
-    } catch (e) {
-      return wantsJson ? json({ ok: false, error: "Bad request" }, 400, origin) : backToPage(request, false);
-    }
-
-    // Honeypot filled in: a bot. Pretend it worked and drop it.
-    if (data._gotcha || data.website) {
-      return wantsJson ? json({ ok: true }, 200, origin) : backToPage(request, true);
-    }
-
-    const ip = request.headers.get("CF-Connecting-IP") || "";
-    const human = await checkTurnstile(data["cf-turnstile-response"], ip, env.TURNSTILE_SECRET);
-    if (!human) {
-      return wantsJson
-        ? json({ ok: false, error: "The security check failed. Please refresh the page and try again." }, 403, origin)
-        : backToPage(request, false);
-    }
-
-    delete data["cf-turnstile-response"];
-    delete data._gotcha;
-    delete data.website;
-
-    const res = await fetch(env.FORMSPREE_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(data),
-    });
-
-    if (!wantsJson) return backToPage(request, res.ok);
-    const text = await res.text();
-    return new Response(text, {
-      status: res.status,
-      headers: { "Content-Type": "application/json", ...cors(origin) },
-    });
-  },
+      if (!await verify(token, request.headers.get("CF-Connecting-IP"), env.TURNSTILE_SECRET)) return fail(403, "The security check failed. Please try again.");
+      const result = await fetch(env.FORMSPREE_URL, { method: "POST", redirect: "error", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(lead) });
+      if (!result.ok) return fail(503, "Your enquiry could not be sent. Please try again.");
+      return reply(request, origin, { ok: true, delivered: true }, 200);
+    } catch { return fail(503, "Your enquiry could not be sent. Please try again."); }
+  }
 };

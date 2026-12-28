@@ -6,6 +6,19 @@
 
   var FORM_URL = "https://formspree.io/f/xnjrobnq";
   var cfg = window.SITE_CONFIG || {};
+  // Capture the exact form before async handlers disable or hide the button.
+  var pendingLeadScope = null;
+  var pendingLeadTime = 0;
+
+  function captureLeadScope(scope) {
+    pendingLeadScope = scope;
+    pendingLeadTime = Date.now();
+  }
+
+  function requestScope() {
+    if (pendingLeadScope && Date.now() - pendingLeadTime < 15000) return pendingLeadScope;
+    return leadScope(document.activeElement);
+  }
   var CODES = [["+971", "UAE"], ["+44", "UK"], ["+1", "USA / Canada"], ["+353", "Ireland"], ["+61", "Australia"], ["+27", "South Africa"], ["+91", "India"], ["+92", "Pakistan"], ["+966", "Saudi Arabia"], ["+974", "Qatar"], ["+965", "Kuwait"], ["+973", "Bahrain"], ["+968", "Oman"], ["+20", "Egypt"], ["+90", "Turkey"], ["+7", "Russia / Kazakhstan"], ["+49", "Germany"], ["+33", "France"], ["+34", "Spain"], ["+39", "Italy"], ["+31", "Netherlands"], ["+41", "Switzerland"], ["+46", "Sweden"], ["+86", "China"], ["+65", "Singapore"], ["+234", "Nigeria"], ["+254", "Kenya"]];
 
   function pageFile() {
@@ -63,7 +76,8 @@
   function rememberedPhone(phone) {
     if (validPhone(phone)) return String(phone).trim();
     var submitted = String(phone || "").replace(/\D/g, "");
-    var tels = document.querySelectorAll('input[type="tel"]');
+    var scope = requestScope();
+    var tels = scope ? scope.querySelectorAll('input[type="tel"]') : [];
     for (var i = 0; i < tels.length; i++) {
       var full = tels[i].dataset.dopFull;
       if (!full || !validPhone(full)) continue;
@@ -130,7 +144,7 @@
     window.__dopLead = { t: Date.now(), project: name, sending: true };
     try {
       if (typeof window.gtag === "function") {
-        window.gtag("event", "generate_lead", { project: name, page_location: location.href });
+        window.gtag("event", "generate_lead", { project: name, page_location: location.origin + location.pathname });
       }
     } catch (e) {}
     if (window.__dopLead) window.__dopLead.sending = false;
@@ -147,7 +161,9 @@
   };
 
   function gotchaValue() {
-    var inputs = document.querySelectorAll('[name="_gotcha"], [name="website"]');
+    var scope = requestScope();
+    if (!scope) return "";
+    var inputs = scope.querySelectorAll('[name="_gotcha"], [name="website"]');
     for (var i = 0; i < inputs.length; i++) {
       if (inputs[i].value) return inputs[i].value;
     }
@@ -156,11 +172,16 @@
 
   function turnstileToken(scope) {
     if (!cfg.turnstileSiteKey) return "";
-    var root = scope || document;
-    var slot = root.querySelector ? root.querySelector(".dop-turnstile[data-token]") : null;
-    if (slot) return slot.getAttribute("data-token") || "";
-    var any = document.querySelector(".dop-turnstile[data-token]");
-    return any ? (any.getAttribute("data-token") || "") : "";
+    var root = scope || requestScope();
+    if (root) {
+      var slot = root.querySelector ? root.querySelector(".dop-turnstile[data-token]") : null;
+      return slot ? (slot.getAttribute("data-token") || "") : "";
+    }
+    // Only use an unambiguous visible widget when no form could be identified.
+    var visible = Array.prototype.filter.call(document.querySelectorAll(".dop-turnstile[data-token]"), function (slot) {
+      return slot.getClientRects().length > 0;
+    });
+    return visible.length === 1 ? (visible[0].getAttribute("data-token") || "") : "";
   }
 
   function prepareLead(opts) {
@@ -194,7 +215,7 @@
         opts.body = JSON.stringify(data);
         return { opts: opts, project: project, skipTrack: !!data._gotcha };
       } catch (e) {
-        return { opts: opts, project: project };
+        return { error: "The enquiry could not be prepared. Please try again." };
       }
     }
 
@@ -227,7 +248,9 @@
   if (typeof origFetch === "function") {
     window.fetch = function (url, opts) {
       var target = typeof url === "string" ? url : (url && url.url) || "";
-      if (target.indexOf("formspree.io") === -1) return origFetch.apply(this, arguments);
+      var isLegacy = target === FORM_URL;
+      var isWorker = !!cfg.formEndpoint && target === cfg.formEndpoint;
+      if (!isLegacy && !isWorker) return origFetch.apply(this, arguments);
       var prepared = prepareLead(opts || {});
       if (prepared.error) {
         if (window.dopFormError) window.dopFormError(document.activeElement, prepared.error);
@@ -237,12 +260,22 @@
         }));
       }
       var dest = cfg.formEndpoint ? cfg.formEndpoint : url;
+      var submittedScope = requestScope();
       return origFetch.call(this, dest, prepared.opts).then(function (res) {
-        resetTurnstile();
-        if (res && res.ok && !prepared.skipTrack) window.dopTrackLead(prepared.project);
+        resetTurnstile(submittedScope);
+        if (res && res.ok && !prepared.skipTrack) {
+          // Worker reports a real delivery, not just an HTTP 200 honeypot response.
+          if (cfg.formEndpoint) {
+            res.clone().json().then(function (data) {
+              if (data && data.delivered === true) window.dopTrackLead(prepared.project);
+            }).catch(function () {});
+          } else {
+            window.dopTrackLead(prepared.project);
+          }
+        }
         return res;
       }, function (err) {
-        resetTurnstile();
+        resetTurnstile(submittedScope);
         throw err;
       });
     };
@@ -267,6 +300,7 @@
     if (!isLeadTrigger(btn)) return;
     var scope = leadScope(btn);
     if (!scope || !scope.querySelector('input[type="tel"], input[type="email"]')) return;
+    captureLeadScope(scope);
     clearError(scope);
     var fields = gateFieldsOk(scope);
     if (!fields.ok) {
@@ -283,6 +317,7 @@
     if (!form || !form.querySelector) return;
     if ((form.getAttribute("action") || "").indexOf("formspree.io") === -1 && !form.querySelector('input[type="tel"]')) return;
     if (!form.querySelector('input[type="tel"]') && (form.getAttribute("action") || "").indexOf("formspree.io") === -1) return;
+    captureLeadScope(form);
     clearError(form);
     var fields = gateFieldsOk(form);
     if (!fields.ok) {
@@ -449,12 +484,12 @@
   }
 
   /* Turnstile pass codes work once. After each send, get a fresh one. */
-  function resetTurnstile() {
+  function resetTurnstile(scope) {
     if (!cfg.turnstileSiteKey || !window.turnstile) return;
-    var slots = document.querySelectorAll(".dop-turnstile[data-rendered]");
+    var slots = (scope || document).querySelectorAll(".dop-turnstile[data-rendered]");
     for (var i = 0; i < slots.length; i++) {
       slots[i].removeAttribute("data-token");
-      try { window.turnstile.reset(slots[i]); } catch (e) {}
+      try { window.turnstile.reset(slots[i].dataset.widgetId); } catch (e) {}
     }
   }
 
@@ -463,7 +498,7 @@
     var m = /[?&]enquiry=(sent|failed)/.exec(location.search || "");
     if (!m) return;
     var ok = m[1] === "sent";
-    if (ok) window.dopTrackLead(projectName());
+    // A URL parameter alone is not proof that a lead was delivered.
     var box = document.createElement("div");
     box.setAttribute("role", "status");
     box.style.cssText = "position:fixed;left:50%;top:90px;transform:translateX(-50%);z-index:2000;background:#1a1a1a;border:1px solid #c9a84c;color:#f5f2ec;padding:16px 22px;font-family:Montserrat,sans-serif;font-size:.85rem;max-width:90vw;text-align:center";
@@ -482,13 +517,18 @@
       for (var i = 0; i < slots.length; i++) {
         (function (slot) {
           if (slot.dataset.rendered) return;
-          slot.dataset.rendered = "1";
-          window.turnstile.render(slot, {
-            sitekey: cfg.turnstileSiteKey,
-            callback: function (token) { slot.setAttribute("data-token", token); },
-            "expired-callback": function () { slot.removeAttribute("data-token"); },
-            "error-callback": function () { slot.removeAttribute("data-token"); }
-          });
+          try {
+            var widget = window.turnstile.render(slot, {
+              sitekey: cfg.turnstileSiteKey,
+              callback: function (token) { slot.setAttribute("data-token", token); },
+              "expired-callback": function () { slot.removeAttribute("data-token"); },
+              "error-callback": function () { slot.removeAttribute("data-token"); }
+            });
+            slot.dataset.widgetId = widget;
+            slot.dataset.rendered = "1";
+          } catch (e) {
+            slot.removeAttribute("data-rendered");
+          }
         })(slots[i]);
       }
     }
