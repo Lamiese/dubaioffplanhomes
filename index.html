@@ -288,7 +288,7 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 6
   <p>Compare off-plan apartments, villas and townhouses by location, price, payment plan and handover date. Tell us your budget and preferred area for a personalised shortlist.</p>
   <div class="hero-btns">
     <a href="#properties" class="btn-primary">Explore Projects</a>
-    <a href="#contact" class="btn-outline">Request a Property Shortlist</a>
+    <a data-shortlist href="contact.html?area=Dubai&amp;via=homepage" class="btn-outline">Request a Property Shortlist</a>
   </div>
   <p style="margin-top:20px;font-size:.78rem;line-height:1.7"><a href="complete-guide-buying-off-plan-dubai-2026.html" style="color:var(--gold)">First-time buyer guide</a> &nbsp;·&nbsp; <a href="payment-plan-calculator.html" style="color:var(--gold)">Payment plan calculator</a></p>
   <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
@@ -2083,5 +2083,6 @@ window.addEventListener('scroll', () => {
   nav.style.padding = window.scrollY > 60 ? '14px 40px' : '22px 40px';
 });
 </script>
+<script>(function(){var p=new URLSearchParams(location.search);var keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];document.querySelectorAll('a[data-shortlist]').forEach(function(a){var u=new URL(a.href,location.href);keys.forEach(function(k){var v=p.get(k);if(v&&/^[a-zA-Z0-9_. -]{1,80}$/.test(v))u.searchParams.set(k,v);});a.href=u.href;});})();</script>
 </body>
 </html>

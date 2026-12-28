@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact Dubai Off Plan Homes | Property Enquiry</title>
-<meta name="description" content="Send a property enquiry to Dubai Off Plan Homes. Share your name, email and mobile number and a licensed Dubai agent will contact you about the project.">
+<title>Request a Dubai Off-Plan Property Shortlist | Dubai Off Plan Homes</title>
+<meta name="description" content="Tell us your budget, preferred location and purchase timeframe. Request available off-plan homes, current prices, floor plans and payment schedules from a licensed agent.">
 <link rel="canonical" href="https://www.dubaioffplanhomes.com/contact.html">
-<meta property="og:title" content="Contact Dubai Off Plan Homes">
-<meta property="og:description" content="Ask about an off-plan project. A licensed Dubai agent replies. The buyer service is free.">
+<meta property="og:title" content="Request a Dubai Off-Plan Property Shortlist | Dubai Off Plan Homes">
+<meta property="og:description" content="Tell us your budget, preferred location and purchase timeframe. Request available off-plan homes, current prices, floor plans and payment schedules from a licensed agent.">
 <meta property="og:url" content="https://www.dubaioffplanhomes.com/contact.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dubai Off Plan Homes">
@@ -43,7 +43,7 @@ p{color:rgba(245,242,236,.75);font-size:.92rem;margin-bottom:18px}
 form{background:#1a1a1a;border:1px solid var(--border);padding:28px 24px}
 label{display:block;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin:0 0 6px}
 input,textarea,select{width:100%;background:#111;border:1px solid var(--border);color:var(--white);padding:13px 14px;font-family:Montserrat,sans-serif;font-size:16px;margin-bottom:14px}
-textarea{min-height:110px;resize:vertical}
+textarea{min-height:110px;resize:vertical}.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:560px){.lead-grid{grid-template-columns:1fr}}
 button{width:100%;background:var(--gold);color:#111;border:none;padding:15px;font-family:Montserrat,sans-serif;font-weight:600;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
 .success-msg{display:none;padding:22px;border:1px solid var(--gold);background:rgba(201,168,76,.12);margin-top:16px}
 footer{border-top:1px solid var(--border);padding:28px 24px 40px;text-align:center;color:var(--grey);font-size:.75rem}
@@ -73,23 +73,33 @@ footer a{color:var(--grey);margin:0 8px}
   <a href="privacy.html">Privacy</a>
 </div>
 <main id="contact">
-  <div class="eyebrow">Contact</div>
-  <h1>Tell us which project you want to know about</h1>
-  <p>Send your name, email and mobile number. A licensed Dubai agent uses them to reply about the property, the price and the payment plan. The buyer service is free. Dubai, UAE.</p>
+  <div class="eyebrow">Property enquiry</div>
+  <h1>Get a property shortlist matched to your budget</h1>
+  <p>Tell us what you are looking for. A licensed agent can check suitable projects, available units, current prices and payment schedules. The buyer service is free; there is no obligation to buy.</p>
+  <div id="areaContext" style="display:none;color:var(--gold);margin-bottom:14px"></div>
+  <p style="font-size:.83rem">Prefer to ask about one property? Select it below or tell us in the notes.</p>
   <form id="contactLead" action="https://formspree.io/f/xnjrobnq" method="POST">
-    <input type="hidden" name="_subject" value="Enquiry from the contact page">
-    <input type="hidden" name="project" value="General enquiry">
+    <input type="hidden" name="_subject" value="Property shortlist request">
+    <input type="hidden" name="project" id="leadProject" value="Property shortlist">
+    <input type="hidden" name="landing_page" id="leadLanding" value="contact">
+    <div class="lead-grid">
+      <div><label for="cArea">Area or project</label><select id="cArea" name="area"><option value="">Not sure yet</option><option>Dubai</option><option>Emaar South</option><option>Emaar Beachfront</option><option>Palm Springs Jebel Ali</option><option>Mira Coral Bay Ras Al Khaimah</option><option>Other UAE location</option></select></div>
+      <div><label for="cBudget">Property budget (AED)</label><select id="cBudget" name="budget"><option value="">Select if known</option><option>Under AED 1 million</option><option>AED 1–2 million</option><option>AED 2–4 million</option><option>AED 4–7 million</option><option>AED 7 million+</option><option>Still assessing budget</option></select></div>
+      <div><label for="cType">Property type</label><select id="cType" name="property_type"><option value="">Open to options</option><option>Apartment</option><option>Townhouse</option><option>Villa</option><option>Penthouse</option></select></div>
+      <div><label for="cTiming">When are you looking to buy?</label><select id="cTiming" name="purchase_timeframe"><option value="">Still researching</option><option>Within 30 days</option><option>Within 3 months</option><option>Within 6 months</option><option>Later than 6 months</option></select></div>
+    </div>
     <label for="cName">Name</label>
     <input id="cName" name="name" autocomplete="name" required>
     <label for="cEmail">Email</label>
     <input id="cEmail" name="email" type="email" autocomplete="email" required>
     <label for="cPhone">Mobile number</label>
     <input id="cPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="5X XXX XXXX" required>
-    <label for="cMsg">Project or question</label>
-    <textarea id="cMsg" name="message" placeholder="Which project, area or budget?"></textarea>
+    <label for="cMsg">Anything else? (optional)</label>
+    <textarea id="cMsg" name="message" placeholder="Preferred bedrooms, upfront budget, payment plan or questions"></textarea>
+    <p style="font-size:.75rem;margin-bottom:14px">By submitting, you request a response to this enquiry. We use your contact details for that purpose. See our <a href="privacy.html" style="color:var(--gold)">privacy notice</a>.</p>
     <input type="text" name="_gotcha" class="dop-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="dop-error" id="contactError" role="alert" style="display:none"></div>
-    <button type="submit" class="form-submit">Send enquiry</button>
+    <button type="submit" class="form-submit">Request my property shortlist</button>
   </form>
   <div class="success-msg" id="contactSuccess">
     <h2 style="font-family:'Cormorant Garamond',serif;font-weight:400;margin-bottom:8px">Thank you</h2>
@@ -105,6 +115,15 @@ footer a{color:var(--grey);margin:0 8px}
   <div style="margin-top:12px">© 2026 Dubai Off Plan Homes</div>
 </footer>
 <script>
+(function(){
+ var p=new URLSearchParams(location.search), form=document.getElementById('contactLead'), area=document.getElementById('cArea'), project=document.getElementById('leadProject'), context=document.getElementById('areaContext');
+ var selected=p.get('area');
+ if(selected&&Array.prototype.some.call(area.options,function(o){return o.value===selected;})){area.value=selected;context.textContent='Your interest: '+selected;context.style.display='block';}
+ function updateProject(){project.value=area.value||'Property shortlist';}
+ area.addEventListener('change',function(){updateProject();context.style.display='none';});updateProject();
+ var source=p.get('via'); if(source&&/^[a-zA-Z0-9_-]{1,40}$/.test(source))document.getElementById('leadLanding').value=source;
+ ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){var v=p.get(k);if(v&&/^[a-zA-Z0-9_. -]{1,80}$/.test(v)){var input=document.createElement('input');input.type='hidden';input.name=k;input.value=v;form.appendChild(input);}});
+})();
 document.getElementById('contactLead').addEventListener('submit', function (e) {
   e.preventDefault();
   var form = e.target;
@@ -118,7 +137,7 @@ document.getElementById('contactLead').addEventListener('submit', function (e) {
     .catch(function () { return false; })
     .then(function (ok) {
       btn.disabled = false;
-      btn.textContent = 'Send enquiry';
+      btn.textContent = 'Request my property shortlist';
       if (!ok) {
         err.textContent = 'Sorry, that did not send. Please check your connection and try again.';
         err.style.display = 'block';
