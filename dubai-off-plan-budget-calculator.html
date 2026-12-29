@@ -13,7 +13,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<script src="site-config.js"></script><script src="site.js"></script><script src="budget-finder.js" defer></script>
+<script src="site-config.js"></script><script src="site.js"></script><script src="budget-projects.js" defer></script><script src="budget-finder.js" defer></script>
 <style>
 :root{--black:#0a0a0a;--dark:#111;--dark2:#1a1a1a;--gold:#c9a84c;--gold-light:#e8c97a;--white:#f5f2ec;--grey:#b4b1aa;--border:rgba(201,168,76,.25);--soft:#24211b}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -69,6 +69,22 @@ footer{text-align:center;color:var(--grey);font-size:.75rem;padding:28px 20px;bo
 [hidden]{display:none!important}
 @media(max-width:800px){.workspace{grid-template-columns:1fr}main{padding:32px 16px 55px}.nav-links{gap:10px}.nav-links a{font-size:.62rem}}
 @media(max-width:385px){.field-grid{grid-template-columns:1fr}.money-row{grid-template-columns:1fr}.money-row span:last-child{text-align:left}}
+ 
+.matches{margin-top:24px;scroll-margin-top:24px}
+.matches-header{display:flex;gap:24px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.matches-header h2{margin:4px 0 0}.matches-header>div{flex:1 1 290px}
+.match-check{display:flex;max-width:360px;gap:9px;align-items:flex-start;border:1px solid var(--border);padding:12px;font-size:.78rem;line-height:1.6}
+.match-check input{width:17px;height:17px;flex:none;margin:3px 0 0;accent-color:var(--gold)}
+.match-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.match-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:16px;border:1px solid var(--border);background:#101010}
+.match-card h3{font-size:1.4rem;line-height:1.15;font-weight:400;overflow-wrap:anywhere;margin:0}
+.match-card p{font-size:.77rem;color:var(--grey);margin:0;line-height:1.55}
+.match-card strong{font-size:1rem;color:var(--gold-light);overflow-wrap:anywhere}
+.match-card .btn{margin-top:auto;padding:10px 11px;font-size:.68rem}
+#match-empty{margin-top:16px}
+@media(max-width:1000px){.match-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:590px){.match-grid{grid-template-columns:1fr}.match-check{max-width:100%}}
+
 </style>
 </head>
 <body>
@@ -77,7 +93,7 @@ footer{text-align:center;color:var(--grey);font-size:.75rem;padding:28px 20px;bo
 <p class="breadcrumb"><a href="/">Home</a> / <a href="blog.html">Buyer guides</a> / Budget finder</p>
 <p class="eyebrow">Overseas buyer tool</p>
 <h1>What can your budget <em>buy in Dubai?</em></h1>
-<p class="intro">Before you look at properties, work out how much money you need on booking, during construction and at handover. Compare an illustrative plan in your own currency. Nothing is reserved, and no contact details are required to use the calculator.</p>
+<p class="intro">Set a property price limit and enter the cash you have available. Compare booking, construction and handover costs, then view Dubai projects with published catalogue starting prices within your budget. No contact details are required.</p>
 <div class="workspace">
 <section class="panel" aria-labelledby="numbers-heading">
 <h2 id="numbers-heading">Your buying budget</h2>
@@ -85,7 +101,7 @@ footer{text-align:center;color:var(--grey);font-size:.75rem;padding:28px 20px;bo
 <div class="field"><label for="currency">Your currency</label><select id="currency"><option value="GBP">GBP — British pound</option><option value="USD">USD — US dollar</option><option value="EUR">EUR — Euro</option><option value="AED">AED — UAE dirham</option></select></div>
 <div class="field"><label for="rate">AED per 1 unit of your currency</label><input id="rate" type="number" step="0.0001" min="0.0001" max="10000" value="4.5"><small>Illustrative exchange rate; edit using your own quote. Not live FX.</small></div>
 </div>
-<div class="field"><label for="purchasePrice">Target property price (<span data-currency>GBP</span>)</label><input id="purchasePrice" type="number" min="1" max="1000000000" step="any" value="250000"><small>Property price only, before fees.</small></div>
+<div class="field"><label for="purchasePrice">Maximum property price (<span data-currency>GBP</span>)</label><input id="purchasePrice" type="number" min="1" max="1000000000" step="any" value="250000"><small>Your maximum property price before fees. We will compare the catalogue against this amount.</small></div>
 <div class="field"><label for="cash">Cash you can put towards this purchase now (<span data-currency>GBP</span>)</label><input id="cash" type="number" min="0" max="1000000000" step="any" value="50000"><small>Only the amount you are comfortable committing; keep your emergency reserve separate.</small></div>
 <div class="field"><label for="plan">Illustrative payment plan (booking / construction / handover)</label>
 <select id="plan"><option value="60-40">60/40 — 10% / 50% / 40%</option><option value="80-20">80/20 — 20% / 60% / 20%</option><option value="50-50">50/50 — 10% / 40% / 50%</option></select><small>These are sample structures, not confirmed offers. Booking is included in the pre-handover percentage.</small></div>
@@ -119,10 +135,18 @@ footer{text-align:center;color:var(--grey);font-size:.75rem;padding:28px 20px;bo
 <div class="legend"><span><i></i>Booking</span><span><i></i>Construction</span><span><i></i>Handover</span></div>
 <p class="fine" id="resultNote">Illustrative only. Actual payment dates, financing, other fees and currency conversion costs vary. No property availability or return is represented.</p>
 </div>
+<a href="#project-matches" class="btn" style="margin-top:18px">View matching projects &#8595;</a>
 <div class="action"><button id="continue" type="button">Continue to Property Enquiry</button><p class="fine">If you continue, your budget summary will be added to the editable enquiry notes in this browser. It is not sent until you submit the form. Your enquiry goes to a licensed real estate agent. No obligation to buy.</p>
 <p id="storageNotice" role="status" class="fine" hidden></p><noscript><p>Enable JavaScript to use the tool, or <a href="contact.html">request property information directly</a>.</p></noscript></div>
 </section>
 </div>
+<section class="matches panel" id="project-matches" aria-labelledby="matches-heading">
+<div class="matches-header"><div><p class="eyebrow">Project finder</p><h2 id="matches-heading">Projects within your price limit</h2><p id="match-summary" class="fine" aria-live="polite">Enter your budget to compare projects.</p></div><label class="match-check"><input type="checkbox" id="cashFilter" checked> Limit results to projects where my entered cash covers the sample booking payment and fee reserve</label></div>
+<p class="fine">Catalogue starting prices are a dated guide from the site, not a live availability feed. The selected payment plan is a sample applied to every example; individual project contracts, unit prices, payment dates and bank eligibility may differ. Mixed-type projects may have a different starting price for your selected home type.</p>
+<div id="match-list" class="match-grid"></div>
+<p id="match-empty" class="status" hidden></p>
+<p class="fine" id="match-footnote">Projects without a clear catalogue price are excluded, as are developments outside Dubai. No investment recommendation or financing approval is made.</p>
+</section>
 <article class="article">
 <h2>How much cash do I need to buy off-plan in Dubai?</h2>
 <p>It depends on the developer's written schedule, the purchase price and your ability to fund future instalments. A low advertised deposit does not mean you only need that amount. An overseas buyer should also plan for registration, transfer fees, construction-linked lump sums, and a funding plan for handover.</p>

@@ -21,7 +21,21 @@
     return {price:price,cash:cash,book:book,build:build,hand:hand,fees:fees,upfront:upfront,pre:pre,
       initialGap:initialGap,gap:Math.max(0,pre-cash),ceiling:ceiling,plan:plan};
   }
-  if (typeof module !== "undefined" && module.exports) module.exports={model:model,plans:plans,rates:rates};
+  function findMatches(input,catalog,criteria) {
+    var m=model(input);
+    if (!m || !Array.isArray(catalog)) return [];
+    var wanted=criteria.type||"";
+    return catalog.filter(function(p){
+      return p && Number.isFinite(p.price) && p.price>0 && p.price<=m.price &&
+        (!wanted || (Array.isArray(p.types) && p.types.indexOf(wanted)!==-1));
+    }).map(function(p){
+      var upfront=p.price*(m.plan.book+input.registration)/100+input.extras;
+      return {project:p,upfront:upfront,covers:upfront<=m.cash+0.001,mixedType:!!wanted&&p.types.length>1};
+    }).filter(function(r){return !criteria.cashOnly||r.covers;}).sort(function(a,b){
+      return a.project.price-b.project.price||a.project.name.localeCompare(b.project.name);
+    });
+  }
+  if (typeof module !== "undefined" && module.exports) module.exports={model:model,plans:plans,rates:rates,findMatches:findMatches};
   if (typeof document === "undefined") return;
   function by(id){return document.getElementById(id);}
   var currency=by("currency"), rate=by("rate"), price=by("purchasePrice"), cash=by("cash"), plan=by("plan"),
@@ -33,11 +47,41 @@
   function convert(v){return money(v/num(rate),currency.value);}
   function renderedMoney(v){return currency.value==="AED"?aed(v):convert(v)+" · "+aed(v);}
   function set(id,v){by(id).textContent=v;}
+  function renderMatches(input,m) {
+    var list=by("match-list"), summary=by("match-summary"), empty=by("match-empty");
+    if(!list||!summary||!empty)return;
+    list.replaceChildren();empty.hidden=true;
+    if(!m){summary.textContent="Enter valid budget amounts to see projects.";return;}
+    var catalog=window.DOPBudgetProjects, criteria={type:by("type").value,cashOnly:by("cashFilter").checked};
+    if(!Array.isArray(catalog)){summary.textContent="The project list could not load.";empty.textContent="Browse the full catalogue, or reload the calculator to try again.";empty.hidden=false;return;}
+    var matches=findMatches(input,catalog,criteria);
+    summary.textContent=matches.length+" catalogue "+(matches.length===1?"project":"projects")+" at or below "+renderedMoney(m.price)+(criteria.cashOnly?", with sample initial costs covered by entered cash.":".");
+    if(!matches.length){
+      empty.textContent="No displayed Dubai catalogue prices match these settings. Change the property type or turn off the sample upfront-cash filter to compare price-only results. Do not treat unmatched properties as affordable.";
+      empty.hidden=false;return;
+    }
+    function append(parent,tag,txt,cls){
+      var el=document.createElement(tag);el.textContent=txt;if(cls)el.className=cls;parent.appendChild(el);return el;
+    }
+    matches.forEach(function(r){
+      var p=r.project;
+      if(!/^[a-z0-9-]+\.html$/.test(p.path))return;
+      var card=document.createElement("article");card.className="match-card";
+      append(card,"p",p.area);
+      append(card,"h3",p.name);
+      append(card,"strong","Catalogue from "+renderedMoney(p.price));
+      append(card,"p","Modelled booking + fees: "+renderedMoney(r.upfront)+(r.covers?" · entered cash covers this sample":" · above entered cash"));
+      if(r.mixedType)append(card,"p","Mixed property types: the listed minimum may not apply to "+criteria.type.toLowerCase()+"s.");
+      if(p.handover&&p.handover!=="On request"&&p.handover!=="TBA")append(card,"p","Listed handover: "+p.handover+" (subject to confirmation)");
+      var a=append(card,"a","View project details","btn");a.href=p.path;list.appendChild(card);
+    });
+  }
   function refresh() {
     var m=model(getInput());
     document.querySelectorAll("[data-currency]").forEach(function(el){el.textContent=currency.value;});
     [price,cash,rate,reg,extras].forEach(function(el){el.setAttribute("aria-invalid",String(!el.checkValidity()||el.value.trim()===""));});
     by("invalid").hidden=!!m;by("results").hidden=!m;next.disabled=!m;
+    renderMatches(getInput(),m);
     if(!m)return;
     set("upfront",currency.value==="AED"?aed(m.upfront):convert(m.upfront));set("upfrontAED",currency.value==="AED"?"Includes estimated registration and other costs":aed(m.upfront));
     [["priceResult",m.price],["booking",m.book],["fees",m.fees],["construction",m.build],["preTotal",m.pre],["gap",m.gap],["handover",m.hand],["ceiling",m.ceiling]].forEach(function(pair){set(pair[0],renderedMoney(pair[1]));});
@@ -53,6 +97,8 @@
   });
   [rate,price,cash,reg,extras].forEach(function(el){el.addEventListener("input",refresh);});
   plan.addEventListener("change",refresh);
+  by("type").addEventListener("change",refresh);
+  by("cashFilter").addEventListener("change",refresh);
   function band(p){return p<1e6?"Under AED 1 million":p<2e6?"AED 1–2 million":p<4e6?"AED 2–4 million":p<7e6?"AED 4–7 million":"AED 7 million+";}
   next.addEventListener("click",function(){
     var m=model(getInput());if(!m)return;
