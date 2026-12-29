@@ -532,6 +532,9 @@
     document.querySelectorAll("a").forEach(function (a) {
       var text = (a.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
       var href = a.getAttribute("href") || "";
+      if (/^(?:book (?:a |your )?)?free consultation$/.test(text) && /(?:contact(?:\.html|$)|#(?:contact|register|enquiry))/.test(href)) {
+        a.textContent = "Property Enquiry";
+      }
       if ((text === "privacy policy" || text === "privacy") && (href === "#" || href === "")) a.setAttribute("href", "privacy.html");
       if ((text === "about us" || text === "about") && (href === "#" || href === "#about")) a.setAttribute("href", "about.html");
       if (text === "contact" && (href === "#contact" || href === "index.html#contact")) a.setAttribute("href", "contact.html");

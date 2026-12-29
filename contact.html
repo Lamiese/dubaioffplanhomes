@@ -61,7 +61,7 @@ footer a{color:var(--grey);margin:0 8px}
     <li><a href="contact.html">Contact</a></li>
     <li><a href="privacy.html">Privacy</a></li>
   </ul>
-  <a href="contact.html" class="nav-cta">Free Consultation</a>
+  <a href="contact.html" class="nav-cta">Property Enquiry</a>
   <button class="hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
@@ -75,9 +75,10 @@ footer a{color:var(--grey);margin:0 8px}
 <main id="contact">
   <div class="eyebrow">Property enquiry</div>
   <h1>Get a property shortlist matched to your budget</h1>
-  <p>Tell us what you are looking for. A licensed agent can check suitable projects, available units, current prices and payment schedules. The buyer service is free; there is no obligation to buy.</p>
+  <p>Tell us what you are looking for. A licensed agent can check suitable projects, available units, current prices and payment schedules. There is no fee from this website for making an enquiry and no obligation to buy. The agent must confirm all transaction fees and any commission in writing.</p>
   <div id="areaContext" style="display:none;color:var(--gold);margin-bottom:14px"></div>
   <p style="font-size:.83rem">Prefer to ask about one property? Select it below or tell us in the notes. Your request goes to a licensed agent for a reply, not a reservation or payment. <a href="about.html" style="color:var(--gold)">How it works</a>.</p>
+  <p id="budgetPrefillNotice" hidden style="border:1px solid var(--border);padding:14px;color:var(--white)">Your budget finder figures were added to the editable notes below. Review or delete them before you send. Nothing has been sent yet.</p>
   <form id="contactLead" action="https://formspree.io/f/xnjrobnq" method="POST">
     <input type="hidden" name="_subject" value="Property shortlist request">
     <input type="hidden" name="project" id="leadProject" value="Property shortlist">
@@ -96,7 +97,7 @@ footer a{color:var(--grey);margin:0 8px}
     <input id="cPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+44, +1, +91, +971…" required>
     <label for="cMsg">Anything else? (optional)</label>
     <textarea id="cMsg" name="message" placeholder="Preferred bedrooms, budget in your currency (if overseas), upfront cash or questions"></textarea>
-    <p style="font-size:.75rem;margin-bottom:14px">By submitting, you request a response to this enquiry. We use your contact details for that purpose. See our <a href="privacy.html" style="color:var(--gold)">privacy notice</a>.</p>
+    <p style="font-size:.75rem;margin-bottom:14px">By submitting, you request a response and agree that your contact details and the property information you choose to include will be passed to a licensed agent and their brokerage for this enquiry. See our <a href="privacy.html" style="color:var(--gold)">privacy notice</a>.</p>
     <input type="text" name="_gotcha" class="dop-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="dop-error" id="contactError" role="alert" style="display:none"></div>
     <button type="submit" class="form-submit">Request my property shortlist</button>
@@ -123,6 +124,18 @@ footer a{color:var(--grey);margin:0 8px}
  function updateProject(){project.value=requested&&knownProjects[requested]===area.value?requested:(area.value||'Property shortlist');}
  area.addEventListener('change',function(){requested='';updateProject();context.style.display='none';});updateProject();
  var source=p.get('via'); if(source&&/^[a-zA-Z0-9_-]{1,40}$/.test(source))document.getElementById('leadLanding').value=source;
+ if(source==='budget-finder'){
+   try {
+     var key='dophBudgetDraftV1', raw=sessionStorage.getItem(key);sessionStorage.removeItem(key);
+     var draft=raw&&JSON.parse(raw);
+     if(draft&&Number.isFinite(draft.created)&&Date.now()-draft.created>=0&&Date.now()-draft.created<600000&&typeof draft.notes==='string'&&draft.notes.length<=1000){
+       var budget=document.getElementById('cBudget'), type=document.getElementById('cType'), timing=document.getElementById('cTiming');
+       [[budget,draft.band],[type,draft.type],[timing,draft.timing]].forEach(function(pair){if(Array.prototype.some.call(pair[0].options,function(o){return o.value===pair[1]}))pair[0].value=pair[1];});
+       document.getElementById('cMsg').value=draft.notes;
+       document.getElementById('budgetPrefillNotice').hidden=false;
+     }
+   } catch(e) { /* Local storage unavailable; form remains usable. */ }
+ }
  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){var v=p.get(k);if(v&&/^[a-zA-Z0-9_. -]{1,80}$/.test(v)){var input=document.createElement('input');input.type='hidden';input.name=k;input.value=v;form.appendChild(input);}});
 })();
 document.getElementById('contactLead').addEventListener('submit', function (e) {
