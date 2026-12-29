@@ -227,6 +227,7 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 6
   .download-btns{flex-direction:column}
   .dl-btn{min-width:100%}
 }
+.project-visual-source{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(140deg,#27251d,#141414);padding:24px;color:var(--white)}.project-visual-source strong{font-family:"Cormorant Garamond",serif;font-size:1.6rem;font-weight:400;color:var(--gold);margin-bottom:5px}.project-visual-source span{font-size:.72rem;color:rgba(245,242,236,.75);line-height:1.5}
 </style>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-268VXGKQQ3"></script>
@@ -522,7 +523,7 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 6
 
 <div class="property-card" onclick="window.location.href='serro-emaar-the-heights.html'">
       <div class="card-img">
-        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=70" alt="Serro villas at The Heights by Emaar" width="800" height="533" loading="lazy">
+        <div class="project-visual-source"><strong>Serro</strong><span>Official developer gallery on project page</span></div>
         <span class="card-badge">New launch</span>
       </div>
       <div class="card-body">
@@ -539,7 +540,7 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 6
 
 <div class="property-card" onclick="window.location.href='serro-2-emaar-the-heights.html'">
       <div class="card-img">
-        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=70" alt="Serro 2 villas at The Heights by Emaar" width="800" height="533" loading="lazy">
+        <div class="project-visual-source"><strong>Serro 2</strong><span>Official developer gallery on project page</span></div>
         <span class="card-badge">New launch</span>
       </div>
       <div class="card-body">
@@ -945,7 +946,7 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 6
 
 <div class="property-card" onclick="window.location.href='serra-ghaf-woods-dubai.html'">
       <div class="card-img">
-        <img src="serra-ghaf-woods-exterior.jpg" alt="Serra at Ghaf Woods Dubai" loading="lazy">
+        <div class="project-visual-source"><strong>Serra at Ghaf Woods</strong><span>Official developer gallery on project page</span></div>
         <span class="card-badge">New Launch</span>
       </div>
       <div class="card-body">
@@ -1719,8 +1720,7 @@ const projects = [
   {
     title: "Serra at Ghaf Woods by Majid Al Futtaim",
     community: "Ghaf Woods, Dubai",
-    img: BASE+"serra-ghaf-woods-exterior.jpg",
-    gallery: [BASE+"serra-ghaf-woods-exterior.jpg", BASE+"serra-ghaf-woods-clubhouse.jpg", BASE+"serra-ghaf-woods-interior.jpg", BASE+"serra-ghaf-woods-bedroom.jpg"],
+    href: "serra-ghaf-woods-dubai.html",
     stats: [
       {label:"Starting Price", value:"AED 1,200,000"},
       {label:"Handover", value:"2027"},
@@ -1821,6 +1821,7 @@ let currentGalleryIdx = 0;
 
 function openProject(idx) {
   const p = projects[idx];
+  if (p.href) { window.location.assign(p.href); return; }
   currentProject = p;
   currentGalleryIdx = 0;
   updateModalImage(p.gallery ? p.gallery[0] : p.img, p.title);

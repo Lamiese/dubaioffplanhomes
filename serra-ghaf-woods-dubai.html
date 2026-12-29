@@ -12,8 +12,7 @@
 <meta property="og:title" content="Serra at Ghaf Woods: Prices, Payment Plan, Plans">
 <meta property="og:description" content="Serra at Ghaf Woods by Majid Al Futtaim. 1 to 3 bedroom apartments from AED 1,200,000 beside Global Village. 60 percent during construction.">
 <meta property="og:url" content="https://www.dubaioffplanhomes.com/serra-ghaf-woods-dubai.html">
-<meta property="og:image" content="serra-ghaf-woods-exterior.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateListing","name":"Serra at Ghaf Woods by Majid Al Futtaim","description":"1, 2 and 3 bedroom apartments from AED 1,200,000 within Dubai's first forest community. Ghaf Woods, next to Global Village.","url":"https://www.dubaioffplanhomes.com/serra-ghaf-woods-dubai.html","image":"serra-ghaf-woods-exterior.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateListing","name":"Serra at Ghaf Woods by Majid Al Futtaim","description":"1, 2 and 3 bedroom apartments from AED 1,200,000 within Dubai's first forest community. Ghaf Woods, next to Global Village.","url":"https://www.dubaioffplanhomes.com/serra-ghaf-woods-dubai.html"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -106,6 +105,8 @@ footer a{color:var(--gold);text-decoration:none}
   .sidebar{position:static}
   .price-grid{grid-template-columns:1fr}
 }
+
+.verified-visual-link{display:inline-block;margin:18px 0 5px;color:#d9bd77;text-decoration:underline;text-underline-offset:4px;font-size:.84rem;font-weight:500}.verified-visual-note{font-size:.75rem!important;color:rgba(245,242,236,.68)!important;line-height:1.6;margin:4px 0 18px!important}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -124,27 +125,15 @@ footer a{color:var(--gold);text-decoration:none}
   </ul>
 </nav>
 
-<section class="hero">
-  <div class="hero-gallery" id="gallery">
-    <img src="serra-ghaf-woods-exterior.jpg" alt="Serra at Ghaf Woods Dubai" class="active" loading="eager">
-    <img src="serra-ghaf-woods-clubhouse.jpg" alt="Serra Ghaf Woods clubhouse" loading="lazy">
-    <img src="serra-ghaf-woods-interior.jpg" alt="Serra Ghaf Woods interior" loading="lazy">
-    <img src="serra-ghaf-woods-bedroom.jpg" alt="Serra Ghaf Woods bedroom" loading="lazy">
-  </div>
-  <div class="hero-overlay">
+<section class="hero" style="height:auto;min-height:340px;background:linear-gradient(145deg,#26251f,#101010)">
+  <div class="hero-overlay" style="position:relative;min-height:340px;align-items:center;background:none">
     <div>
       <div class="hero-badge">Majid Al Futtaim · Ghaf Woods, Dubai</div>
       <h1>Serra at Ghaf Woods</h1>
       <div class="hero-community">Ghaf Woods Master Community · Next to Global Village, Dubai</div>
+      <a class="verified-visual-link" href="https://www.ghafwoods.com/en/neighbourhoods/serra" target="_blank" rel="noopener noreferrer">View official developer gallery &#8599;</a>
+      <p class="verified-visual-note">Official proposed-project renders are available on the developer website.</p>
     </div>
-  </div>
-  <button class="gallery-btn gallery-prev" onclick="galleryNav(-1)">&#8249;</button>
-  <button class="gallery-btn gallery-next" onclick="galleryNav(1)">&#8250;</button>
-  <div class="gallery-dots" id="dots">
-    <button class="gallery-dot active" onclick="goSlide(0)"></button>
-    <button class="gallery-dot" onclick="goSlide(1)"></button>
-    <button class="gallery-dot" onclick="goSlide(2)"></button>
-    <button class="gallery-dot" onclick="goSlide(3)"></button>
   </div>
 </section>
 
@@ -291,17 +280,6 @@ footer a{color:var(--gold);text-decoration:none}
 </footer>
 
 <script>
-const imgs = document.querySelectorAll('#gallery img');
-let cur = 0;
-function goSlide(n) {
-  imgs[cur].classList.remove('active');
-  document.querySelectorAll('#dots button')[cur].classList.remove('active');
-  cur = (n + imgs.length) % imgs.length;
-  imgs[cur].classList.add('active');
-  document.querySelectorAll('#dots button')[cur].classList.add('active');
-}
-function galleryNav(dir) { goSlide(cur + dir); }
-setInterval(() => galleryNav(1), 5000);
 
 async function handleSubmit(e) {
   e.preventDefault();
