@@ -228,6 +228,7 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 6
   .dl-btn{min-width:100%}
 }
 .project-visual-source{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(140deg,#27251d,#141414);padding:24px;color:var(--white)}.project-visual-source strong{font-family:"Cormorant Garamond",serif;font-size:1.6rem;font-weight:400;color:var(--gold);margin-bottom:5px}.project-visual-source span{font-size:.72rem;color:rgba(245,242,236,.75);line-height:1.5}
+.card-render-credit{position:absolute;right:8px;bottom:8px;z-index:2;background:rgba(10,10,10,.78);color:#f5f2ec;padding:5px 8px;font-size:.61rem;line-height:1.25;border-radius:2px;pointer-events:none}
 </style>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-268VXGKQQ3"></script>
@@ -517,7 +518,8 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 6
 
 <div class="property-card" onclick="window.location.href='serro-emaar-the-heights.html'">
       <div class="card-img">
-        <div class="project-visual-source"><strong>Serro</strong><span>Official developer gallery on project page</span></div>
+        <img src="assets/verified-developer/serro-official.avif" alt="Serro — official Emaar proposed-project render" width="2560" height="800" loading="lazy" decoding="async">
+        <span class="card-render-credit">Developer render</span>
         <span class="card-badge">New launch</span>
       </div>
       <div class="card-body">
@@ -534,7 +536,8 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 6
 
 <div class="property-card" onclick="window.location.href='serro-2-emaar-the-heights.html'">
       <div class="card-img">
-        <div class="project-visual-source"><strong>Serro 2</strong><span>Official developer gallery on project page</span></div>
+        <img src="assets/verified-developer/serro-2-official.avif" alt="Serro 2 — official Emaar proposed-project render" width="1620" height="912" loading="lazy" decoding="async">
+        <span class="card-render-credit">Developer render</span>
         <span class="card-badge">New launch</span>
       </div>
       <div class="card-body">
@@ -551,7 +554,8 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 6
 
 <div class="property-card" onclick="window.location.href='salva-emaar-the-heights.html'">
       <div class="card-img">
-        <div class="project-visual-source"><strong>Salva</strong><span>Official developer gallery on project page</span></div>
+        <img src="assets/verified-developer/salva-official.avif" alt="Salva — official Emaar proposed-project render" width="640" height="427" loading="lazy" decoding="async">
+        <span class="card-render-credit">Developer render</span>
         <span class="card-badge">New launch</span>
       </div>
       <div class="card-body">
@@ -940,7 +944,8 @@ footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 6
 
 <div class="property-card" onclick="window.location.href='serra-ghaf-woods-dubai.html'">
       <div class="card-img">
-        <div class="project-visual-source"><strong>Serra at Ghaf Woods</strong><span>Official developer gallery on project page</span></div>
+        <img src="assets/verified-developer/serra-official.jpg" alt="Serra at Ghaf Woods — official Majid Al Futtaim proposed-project render" width="2560" height="1440" loading="lazy" decoding="async">
+        <span class="card-render-credit">Developer render</span>
         <span class="card-badge">New Launch</span>
       </div>
       <div class="card-body">
@@ -1717,6 +1722,8 @@ const projects = [
     title: "Serra at Ghaf Woods by Majid Al Futtaim",
     community: "Ghaf Woods, Dubai",
     href: "serra-ghaf-woods-dubai.html",
+    img: "assets/verified-developer/serra-official.jpg",
+    gallery: ["assets/verified-developer/serra-official.jpg"],
     stats: [
       {label:"Starting Price", value:"AED 1,200,000"},
       {label:"Handover", value:"2027"},
